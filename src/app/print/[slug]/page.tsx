@@ -769,12 +769,6 @@ function CustomerPrintPortalContent({
             >
               Register Your Print Shop →
             </Link>
-            <Link
-              href="/print/sharma-cyber-cafe"
-              className="w-full py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
-            >
-              Try Demo Shop (Sharma Cyber Cafe)
-            </Link>
           </div>
         </div>
       </div>

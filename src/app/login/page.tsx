@@ -12,7 +12,6 @@ import {
   AlertCircle,
   Sparkles,
   CheckCircle2,
-  Key,
   X,
   Eye,
   EyeOff,
@@ -101,12 +100,6 @@ function ShopLoginContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     await performLogin(identifier, password);
-  };
-
-  const handleDemoLogin = async () => {
-    setIdentifier(BRAND.demoEmail);
-    setPassword("demo1234");
-    await performLogin(BRAND.demoEmail, "demo1234");
   };
 
   const sendResetOtp = async () => {
@@ -290,7 +283,7 @@ function ShopLoginContent() {
                   required
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder={`e.g. ${BRAND.demoEmail} or shop_sharma_001`}
+                  placeholder="e.g. owner@yourshop.com or SHOP_ID"
                   className="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold bg-[#fffdf8] border border-[#d1d5db] rounded-xl focus:outline-none focus:border-[#ff2e63]"
                 />
               </div>
@@ -356,26 +349,6 @@ function ShopLoginContent() {
               )}
             </button>
           </form>
-
-          {/* Demo Shortcut Box */}
-          <div className="bg-[#fff9ec] border border-[#f0e2ba] rounded-2xl p-4 space-y-2.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-black text-[#111114] flex items-center gap-1.5">
-                <Key className="w-3.5 h-3.5 text-[#ff2e63]" />
-                <span>Quick Demo Account</span>
-              </span>
-              <span className="text-[10px] font-mono text-slate-500">{BRAND.demoEmail}</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleDemoLogin}
-              disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-[#17171b] hover:bg-black text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
-            >
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              <span>1-Click Demo Login (Sharma Cyber Cafe)</span>
-            </button>
-          </div>
 
           <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100">
             Nayi dukaan register karni hai?{" "}

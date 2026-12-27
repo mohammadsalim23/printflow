@@ -107,12 +107,6 @@ export default function SetupGuidePage() {
         >
           Open Shop Dashboard →
         </Link>
-        <Link
-          href="/print/sharma-cyber-cafe"
-          className="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs"
-        >
-          Try Live Customer Portal Demo
-        </Link>
       </div>
     </LegalShell>
   );

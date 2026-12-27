@@ -14,7 +14,6 @@ import {
   Lock,
   Copy,
   Check,
-  ExternalLink,
   Menu,
   X,
   AlertCircle,
@@ -489,14 +488,6 @@ export default function HomePage() {
                 >
                   <span>🎯 Register Demo</span>
                 </button>
-
-                <Link
-                  href="/print/sharma-cyber-cafe"
-                  className="text-xs font-bold text-[#64748b] hover:text-[#ff2e63] underline flex items-center gap-1 ml-1"
-                >
-                  <span>Try Customer Mobile Scan</span>
-                  <ExternalLink className="w-3 h-3" />
-                </Link>
               </div>
             </div>
 
@@ -1150,7 +1141,6 @@ export default function HomePage() {
               <Link href="/signup" className="hover:text-white transition">Register Print Shop</Link>
               <Link href="/login" className="hover:text-white transition">Shopkeeper Login</Link>
               <Link href="/setup-guide" className="hover:text-white transition">8-Step Setup Guide</Link>
-              <Link href="/print/sharma-cyber-cafe" className="hover:text-white transition">Live Customer Scan Demo</Link>
             </div>
           </div>
 
