@@ -1,12 +1,12 @@
 @echo off
-title Remove PrintFlow Auto-Start
-set SHORTCUT_PATH=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\PrintFlow-Agent.lnk
+title Remove ScanAurPrint Auto-Start
+set SHORTCUT_PATH=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\ScanAurPrint-Agent.lnk
 
 if exist "%SHORTCUT_PATH%" (
     del "%SHORTCUT_PATH%"
-    echo [SUCCESS] PrintFlow Agent removed from Windows Auto-Start.
+    echo [SUCCESS] ScanAurPrint Agent removed from Windows Auto-Start.
 ) else (
-    echo PrintFlow was not in Auto-Start.
+    echo ScanAurPrint was not in Auto-Start.
 )
 
 pause

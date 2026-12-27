@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import QRCode from "qrcode";
+import { BRAND } from "@/lib/brand";
 
 export async function GET(request: NextRequest) {
   try {
@@ -7,7 +8,7 @@ export async function GET(request: NextRequest) {
     const pa = searchParams.get("pa") || "sharma.cyber@upi";
     const pn = searchParams.get("pn") || "Sharma Cyber Cafe";
     const am = searchParams.get("am") || "2.00";
-    const tn = searchParams.get("tn") || "PrintFlow_Print";
+    const tn = searchParams.get("tn") || BRAND.upiDefaultNote;
 
     const cleanAm = parseFloat(am) > 0 ? parseFloat(am).toFixed(2) : "2.00";
 

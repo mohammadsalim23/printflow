@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { LegalShell } from "@/components/LegalShell";
+import { BRAND } from "@/lib/brand";
 
 export default function AboutPage() {
   return (
     <LegalShell
-      title="About PrintFlow"
+      title={`About ${BRAND.name}`}
       subtitle="Zero-Commission QR Self-Service Print Automation Built for Indian Cyber Cafes & Copy Shops"
     >
       <section className="space-y-2">
-        <h2 className="text-lg font-black text-[#111114]">Why We Built PrintFlow</h2>
+        <h2 className="text-lg font-black text-[#111114]">Why We Built {BRAND.name}</h2>
         <p>
           Every day, lakhs of students and customers wait at cyber cafes just to send a PDF or Aadhaar photo over WhatsApp or a virus-prone USB pendrive. Shopkeepers waste hours downloading files, counting pages manually, and asking for ₹2–₹10 change.
         </p>
         <p>
-          <strong>PrintFlow</strong> replaces that chaos with a clean 4-step self-service flow: <strong>Scan QR → Upload &amp; Preview → Pay → Auto-Print</strong>.
+          <strong>{BRAND.name}</strong> replaces that chaos with a clean 4-step self-service flow: <strong>Scan QR → Upload &amp; Preview → Pay → Auto-Print</strong>.
         </p>
       </section>
 
@@ -27,7 +28,7 @@ export default function AboutPage() {
             <strong>Privacy by Design (DPDP Act 2023):</strong> Temporary customer PDFs and photos are automatically deleted immediately after printing—or within 10 minutes if left unpaid.
           </li>
           <li>
-            <strong>Works With Any USB Printer:</strong> No expensive Wi-Fi printer required. Any printer connected to a Windows PC works via the lightweight PrintFlow Agent.
+            <strong>Works With Any USB Printer:</strong> No expensive Wi-Fi printer required. Any printer connected to a Windows PC works via the lightweight {BRAND.name} Agent.
           </li>
           <li>
             <strong>Built-in Value Tools:</strong> Customers can crop/rotate/enhance photos, generate 4×6 passport photo sheets, and build print-ready resumes right from their phone browser without installing an app.

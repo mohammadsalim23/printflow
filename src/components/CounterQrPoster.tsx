@@ -11,6 +11,7 @@ import {
   Smartphone,
   UploadCloud,
 } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 interface CounterQrPosterProps {
   shopName: string;
@@ -120,7 +121,7 @@ async function generateA4PosterDataUrl(shopName: string, shopSlug: string): Prom
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
 
-  // 1. Deep charcoal ink outer border (#111114) matching PrintFlow brand
+  // 1. Deep charcoal ink outer border (#111114) matching ScanAurPrint brand
   ctx.fillStyle = "#111114";
   ctx.fillRect(0, 0, W, H);
 
@@ -131,7 +132,7 @@ async function generateA4PosterDataUrl(shopName: string, shopSlug: string): Prom
   drawRoundedRect(ctx, pad, pad, W - pad * 2, footerTop - pad, [54, 54, 0, 0]);
   ctx.fill();
 
-  // 3. Header wordmark: "PrintFlow" + coral printer icon + burst rays
+  // 3. Header wordmark: "ScanAurPrint" + coral printer icon + burst rays
   const fontStack = "'Segoe UI Black', 'Arial Black', 'Segoe UI', Arial, 'Nirmala UI', sans-serif";
   const bodyFont = "'Segoe UI', Arial, 'Nirmala UI', sans-serif";
 
@@ -444,7 +445,7 @@ async function generateA4PosterDataUrl(shopName: string, shopSlug: string): Prom
   ctx.fillText("AVAILABLE ONLY AT", 440, 3205);
 
   // Dynamic Shop Name (#FFD22E) auto-scaled to fit
-  const cleanShop = (shopName || "ScanAurPrint Shop")
+  const cleanShop = (shopName || `${BRAND.name} Shop`)
     .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
     .trim();
   const maxNameWidth = W - 520;
@@ -481,7 +482,7 @@ export default function CounterQrPoster({
       const dataUrl = await generateA4PosterDataUrl(shopName, shopSlug);
       const a = document.createElement("a");
       a.href = dataUrl;
-      a.download = `ScanAurPrint-Poster-${shopSlug}.png`;
+      a.download = `${BRAND.exportPrefix}-Poster-${shopSlug}.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -501,7 +502,7 @@ export default function CounterQrPoster({
         printWin.document.write(`<!DOCTYPE html>
 <html>
   <head>
-    <title>ScanAurPrint Counter Poster — ${shopName}</title>
+    <title>${BRAND.name} Counter Poster — ${shopName}</title>
     <style>
       @page { size: A4 portrait; margin: 0; }
       html, body { margin: 0; padding: 0; background: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
@@ -509,7 +510,7 @@ export default function CounterQrPoster({
     </style>
   </head>
   <body>
-    <img src="${dataUrl}" alt="PrintFlow Counter Poster" onload="setTimeout(() => { window.print(); }, 150);" />
+    <img src="${dataUrl}" alt="${BRAND.name} Counter Poster" onload="setTimeout(() => { window.print(); }, 150);" />
   </body>
 </html>`);
         printWin.document.close();
@@ -657,7 +658,7 @@ export default function CounterQrPoster({
               AVAILABLE ONLY AT
             </div>
             <div className="text-sm sm:text-base font-black text-[#ffd22e] truncate">
-              {shopName || "ScanAurPrint Shop"}
+              {shopName || `${BRAND.name} Shop`}
             </div>
           </div>
         </div>
@@ -698,7 +699,7 @@ export default function CounterQrPoster({
         </button>
         <a
           href={`/api/qr/${shopSlug}?format=png&download=1`}
-          download={`ScanAurPrint-QR-${shopSlug}.png`}
+          download={`${BRAND.exportPrefix}-QR-${shopSlug}.png`}
           className="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-black flex items-center justify-center gap-1.5"
         >
           <Download className="w-3.5 h-3.5" />
@@ -706,7 +707,7 @@ export default function CounterQrPoster({
         </a>
         <a
           href={`/api/qr/${shopSlug}?format=svg&download=1`}
-          download={`ScanAurPrint-QR-${shopSlug}.svg`}
+          download={`${BRAND.exportPrefix}-QR-${shopSlug}.svg`}
           className="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-black flex items-center justify-center gap-1.5"
         >
           <Download className="w-3.5 h-3.5" />

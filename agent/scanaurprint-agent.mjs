@@ -1,5 +1,5 @@
 // ============================================================
-// PrintFlow Windows Agent (Production Silent Spooler)
+// ScanAurPrint Windows Agent (Production Silent Spooler)
 // Target: Runs on Shop PC (Windows 7/10/11) with < 25MB RAM
 // Zero dialogs, zero clicks, auto-routed to physical printers.
 // ============================================================
@@ -27,9 +27,9 @@ if (fs.existsSync(configPath)) {
 }
 
 const CONFIG = {
-  apiUrl: process.env.PRINTFLOW_API_URL || localConfig.apiUrl || "http://localhost:3000",
-  agentToken: process.env.PRINTFLOW_AGENT_TOKEN || localConfig.agentToken || "agent_sharma_cyber_live_token_99x",
-  shopId: process.env.PRINTFLOW_SHOP_ID || localConfig.shopId || "shop_sharma_001",
+  apiUrl: process.env.SCANAURPRINT_API_URL || process.env.PRINTFLOW_API_URL || localConfig.apiUrl || "http://localhost:3000",
+  agentToken: process.env.SCANAURPRINT_AGENT_TOKEN || process.env.PRINTFLOW_AGENT_TOKEN || localConfig.agentToken || "agent_sharma_cyber_live_token_99x",
+  shopId: process.env.SCANAURPRINT_SHOP_ID || process.env.PRINTFLOW_SHOP_ID || localConfig.shopId || "shop_sharma_001",
   pollIntervalMs: 2500,
   tempDir: path.resolve(BASE_DIR, "./temp_print_spool"),
   sumatraBin: path.resolve(BASE_DIR, "./bin/SumatraPDF.exe"),
@@ -53,7 +53,7 @@ let defaultBwPrinter = null;
 let defaultColorPrinter = null;
 
 console.log("====================================================");
-console.log("🖨️  PrintFlow Windows Agent v2.0 (Silent Spooler)   ");
+console.log("🖨️  ScanAurPrint Windows Agent v2.0 (Silent Spooler)");
 console.log(`📡 Connecting to Cloud Server: ${CONFIG.apiUrl}`);
 console.log(`🔑 Shop Agent Token:          ${CONFIG.agentToken}`);
 console.log(`📁 Local Spool Directory:     ${CONFIG.tempDir}`);

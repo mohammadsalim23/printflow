@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BRAND } from "@/lib/brand";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -33,10 +34,10 @@ export default function OpenGraphImage() {
               fontWeight: 900,
             }}
           >
-            P
+            {BRAND.monogram}
           </div>
           <div style={{ fontSize: "36px", fontWeight: 900, color: "#111114" }}>
-            PrintFlow
+            {BRAND.name}
           </div>
           <div
             style={{
@@ -82,7 +83,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Works with any USB / Windows Printer</span>
-          <span style={{ color: "#ff2e63" }}>printflow.in</span>
+          <span style={{ color: "#ff2e63" }}>{BRAND.domain}</span>
         </div>
       </div>
     ),

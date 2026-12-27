@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { PDFDocument, rgb } from "pdf-lib";
 import { Camera, Check, Download, Scissors, Sparkles, X } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 interface PassportPhotoModalProps {
   onClose: () => void;
@@ -166,7 +167,7 @@ export default function PassportPhotoModal({
     });
 
     // Subtle footer watermark outside photo margins
-    page.drawText("PrintFlow 4x6 Passport Sheet", {
+    page.drawText(`${BRAND.name} 4x6 Passport Sheet`, {
       x: 12,
       y: 6,
       size: 6,

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Printer } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 export function LegalShell({
   title,
@@ -21,7 +22,7 @@ export function LegalShell({
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#ff2e63] to-[#ff6b35] flex items-center justify-center text-white shadow-sm">
               <Printer className="w-4 h-4" />
             </div>
-            <span className="font-black text-base text-[#111114]">PrintFlow</span>
+            <span className="font-black text-base text-[#111114]">{BRAND.name}</span>
           </Link>
           <div className="flex items-center gap-3 text-xs font-bold text-slate-600">
             <Link href="/" className="hover:text-[#ff2e63]">
@@ -48,7 +49,7 @@ export function LegalShell({
 
       <footer className="bg-[#17171b] text-slate-400 py-6 px-4 text-xs">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span>© 2026 PrintFlow SaaS. All rights reserved.</span>
+          <span>© 2026 {BRAND.legalName}. All rights reserved.</span>
           <div className="flex flex-wrap gap-4">
             {isWaitlistMode ? (
               <>

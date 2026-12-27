@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionFromRequest } from "@/lib/auth";
 import { JobStore } from "@/lib/store";
+import { BRAND } from "@/lib/brand";
 
 export async function GET(request: NextRequest) {
   try {
@@ -21,7 +22,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Content-Disposition": `attachment; filename="PrintFlow-${safeSlug}-${dateStr}.json"`,
+        "Content-Disposition": `attachment; filename="${BRAND.exportPrefix}-${safeSlug}-${dateStr}.json"`,
         "Cache-Control": "no-store",
       },
     });

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkLoginRateLimit, recordLoginFailure } from "@/lib/auth";
 import { sendEmailNotification } from "@/lib/notifications";
+import { BRAND } from "@/lib/brand";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -58,16 +59,16 @@ export async function POST(request: NextRequest) {
 
     await sendEmailNotification({
       to: rawEmail,
-      subject: "You're on the PrintFlow Waitlist!",
+      subject: `You're on the ${BRAND.name} Waitlist!`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;border:1px solid #ece3d2;border-radius:16px;background:#fffdf8;">
-          <h2 style="color:#ff2e63;margin:0 0 8px;">You're on the PrintFlow Early Access List!</h2>
+          <h2 style="color:#ff2e63;margin:0 0 8px;">You're on the ${BRAND.name} Early Access List!</h2>
           <p style="color:#334155;font-size:14px;line-height:1.6;">
-            Thanks for joining the PrintFlow waitlist. We'll notify you as soon as public onboarding opens.
+            Thanks for joining the ${BRAND.name} waitlist. We'll notify you as soon as public onboarding opens.
           </p>
         </div>
       `,
-      text: "Thanks for joining the PrintFlow waitlist! We'll notify you as soon as public onboarding opens.",
+      text: `Thanks for joining the ${BRAND.name} waitlist! We'll notify you as soon as public onboarding opens.`,
     }).catch(() => {});
 
     return NextResponse.json({

@@ -1,4 +1,4 @@
-# PrintFlow SaaS — QR-Based Self-Service Auto-Printing
+# ScanAurPrint SaaS — QR-Based Self-Service Auto-Printing
 
 > Self-service QR printing platform designed for Indian cyber cafés, Xerox shops, CSC centres, and colleges.
 
@@ -47,7 +47,7 @@ Visit:
 
 In a separate terminal on the shop computer:
 ```bash
-node agent/printflow-agent.mjs
+node agent/scanaurprint-agent.mjs
 ```
 The agent authenticates with token `agent_sharma_cyber_live_token_99x`, polls the API for approved/paid jobs, simulates or invokes silent printing, updates status to `PRINTED`, and immediately purges downloaded files for privacy.
 

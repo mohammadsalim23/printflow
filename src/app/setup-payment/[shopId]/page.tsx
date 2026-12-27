@@ -16,6 +16,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { PLAN_CATALOG, calculatePlanCheckoutAmount } from "@/lib/plans";
+import { BRAND } from "@/lib/brand";
 
 interface ShopContext {
   id: string;
@@ -153,7 +154,7 @@ function SetupPaymentContent({
         key: data.keyId,
         amount: data.amount,
         currency: data.currency,
-        name: "PrintFlow SaaS",
+        name: BRAND.legalName,
         description: `${calc.planName} Plan Activation (${shop.name})`,
         order_id: data.orderId,
         handler: async function (response: {
@@ -225,7 +226,7 @@ function SetupPaymentContent({
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ff2e63] to-[#ff6b35] flex items-center justify-center text-white shadow">
             <Printer className="w-5 h-5" />
           </div>
-          <span className="font-black text-lg text-[#111114]">PrintFlow</span>
+          <span className="font-black text-lg text-[#111114]">{BRAND.name}</span>
         </Link>
         <span className="text-xs font-mono font-bold text-slate-500">
           Shop ID: {shop?.id || shopId}
@@ -269,7 +270,7 @@ function SetupPaymentContent({
             <div className="flex flex-col sm:flex-row gap-3">
               <a
                 href={`/api/qr/${activatedShop.slug}?format=png&download=1`}
-                download={`PrintFlow-QR-${activatedShop.slug}.png`}
+                download={`${BRAND.exportPrefix}-QR-${activatedShop.slug}.png`}
                 className="px-5 py-3.5 rounded-2xl bg-[#17171b] hover:bg-black text-white font-black text-xs flex items-center justify-center gap-2 transition"
               >
                 <Download className="w-4 h-4 text-[#ffd22e]" />
@@ -476,7 +477,7 @@ function SetupPaymentContent({
       </main>
 
       <footer className="text-center text-[11px] text-slate-400 py-3">
-        PrintFlow SaaS • Automated Print Shop Platform
+        {BRAND.legalName} • Automated Print Shop Platform
       </footer>
     </div>
   );

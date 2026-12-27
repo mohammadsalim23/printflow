@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { BRAND } from "@/lib/brand";
 
 const ALLOWED_WAITLIST_PATHS = new Set([
   "/",
@@ -29,7 +30,7 @@ export function middleware(request: NextRequest) {
 
   if (pathname.startsWith("/api/")) {
     return NextResponse.json(
-      { error: "PrintFlow is currently in pre-launch waitlist mode." },
+      { error: `${BRAND.name} is currently in pre-launch waitlist mode.` },
       { status: 403 }
     );
   }

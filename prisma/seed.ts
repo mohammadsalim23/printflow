@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import crypto from "crypto";
+import { BRAND } from "../src/lib/brand";
 
 const prisma = new PrismaClient();
 
@@ -10,7 +11,7 @@ function hashPassword(password: string): string {
 }
 
 async function main() {
-  console.log("🌱 Seeding database for PrintFlow...");
+  console.log(`🌱 Seeding database for ${BRAND.name}...`);
 
   // Clean existing demo data if needed
   const existingShop = await prisma.shop.findUnique({
@@ -29,7 +30,7 @@ async function main() {
       name: "Sharma Cyber Cafe & Xerox Center",
       slug: "sharma-cyber-cafe",
       ownerName: "Rakesh Sharma",
-      email: "sharma@printflow.in",
+      email: BRAND.demoEmail,
       phone: "+91 98765 43210",
       address: "Shop No. 4, College Road, Opp. University Gate",
       status: "ACTIVE",
@@ -41,12 +42,12 @@ async function main() {
     },
   });
 
-  // 2. Create Owner User (matches 1-Click Demo Login: sharma@printflow.in / demo1234)
+  // 2. Create Owner User (matches 1-Click Demo Login: sharma@scanaurprint.in / demo1234)
   await prisma.user.create({
     data: {
       shopId: shop.id,
       name: "Rakesh Sharma",
-      email: "sharma@printflow.in",
+      email: BRAND.demoEmail,
       phone: "+91 98765 43210",
       passwordHash: hashPassword("demo1234"),
       role: "OWNER",

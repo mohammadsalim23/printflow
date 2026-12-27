@@ -1,15 +1,16 @@
 import { LegalShell } from "@/components/LegalShell";
+import { BRAND } from "@/lib/brand";
 
 export default function TermsPage() {
   return (
     <LegalShell
       title="Terms of Service"
-      subtitle="Last updated: 2026 • PrintFlow Automated Print Shop Platform"
+      subtitle={`Last updated: 2026 • ${BRAND.name} Automated Print Shop Platform`}
     >
       <section className="space-y-2">
         <h2 className="font-black text-base text-[#111114]">1. Platform Role</h2>
         <p>
-          PrintFlow provides software infrastructure (cloud print queue, QR portal, and Windows Print Agent) enabling Cyber Cafés, Xerox centers, and stationery shops to automate self-service printing. PrintFlow is a technology platform and is not the seller of physical printouts.
+          {BRAND.name} provides software infrastructure (cloud print queue, QR portal, and Windows Print Agent) enabling Cyber Cafés, Xerox centers, and stationery shops to automate self-service printing. {BRAND.name} is a technology platform and is not the seller of physical printouts.
         </p>
       </section>
 

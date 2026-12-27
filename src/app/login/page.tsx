@@ -18,6 +18,7 @@ import {
   EyeOff,
   ArrowLeft,
 } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 function ShopLoginContent() {
   const router = useRouter();
@@ -103,9 +104,9 @@ function ShopLoginContent() {
   };
 
   const handleDemoLogin = async () => {
-    setIdentifier("sharma@printflow.in");
+    setIdentifier(BRAND.demoEmail);
     setPassword("demo1234");
-    await performLogin("sharma@printflow.in", "demo1234");
+    await performLogin(BRAND.demoEmail, "demo1234");
   };
 
   const sendResetOtp = async () => {
@@ -233,7 +234,7 @@ function ShopLoginContent() {
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-black text-lg tracking-tight text-[#111114]">PrintFlow</span>
+              <span className="font-black text-lg tracking-tight text-[#111114]">{BRAND.name}</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#ff2e63]/10 text-[#ff2e63]">
                 QR Se Print
               </span>
@@ -289,7 +290,7 @@ function ShopLoginContent() {
                   required
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="e.g. sharma@printflow.in or shop_sharma_001"
+                  placeholder={`e.g. ${BRAND.demoEmail} or shop_sharma_001`}
                   className="w-full pl-10 pr-3.5 py-2.5 text-xs font-bold bg-[#fffdf8] border border-[#d1d5db] rounded-xl focus:outline-none focus:border-[#ff2e63]"
                 />
               </div>
@@ -363,7 +364,7 @@ function ShopLoginContent() {
                 <Key className="w-3.5 h-3.5 text-[#ff2e63]" />
                 <span>Quick Demo Account</span>
               </span>
-              <span className="text-[10px] font-mono text-slate-500">sharma@printflow.in</span>
+              <span className="text-[10px] font-mono text-slate-500">{BRAND.demoEmail}</span>
             </div>
             <button
               type="button"
@@ -570,7 +571,7 @@ function ShopLoginContent() {
       )}
 
       <footer className="text-center text-[11px] text-slate-400 py-3">
-        PrintFlow SaaS •{" "}
+        {BRAND.legalName} •{" "}
         <Link href="/privacy" className="hover:text-slate-600">Privacy</Link> •{" "}
         <Link href="/terms" className="hover:text-slate-600">Terms</Link> •{" "}
         <Link href="/refund" className="hover:text-slate-600">Refunds</Link> •{" "}

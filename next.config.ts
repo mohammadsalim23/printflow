@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     "/api/agent/download": [
-      "./agent/printflow-agent.mjs",
+      "./agent/scanaurprint-agent.mjs",
       "./agent/start-agent.bat",
       "./agent/install-autostart.bat",
       "./agent/uninstall-autostart.bat",

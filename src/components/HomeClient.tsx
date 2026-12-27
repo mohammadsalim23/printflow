@@ -19,19 +19,20 @@ import {
   X,
   AlertCircle,
 } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 const subscribeDpdp = (onStoreChange: () => void) => {
   window.addEventListener("storage", onStoreChange);
-  window.addEventListener("printflow-dpdp-change", onStoreChange);
+  window.addEventListener(BRAND.dpdpEventName, onStoreChange);
   return () => {
     window.removeEventListener("storage", onStoreChange);
-    window.removeEventListener("printflow-dpdp-change", onStoreChange);
+    window.removeEventListener(BRAND.dpdpEventName, onStoreChange);
   };
 };
 
 const getDpdpSnapshot = (): boolean => {
   try {
-    return localStorage.getItem("printflow_dpdp_agreed") === "1";
+    return localStorage.getItem(BRAND.dpdpStorageKey) === "1";
   } catch {
     return false;
   }
@@ -93,8 +94,8 @@ export default function HomePage() {
 
   const handleDpdpAgree = () => {
     try {
-      localStorage.setItem("printflow_dpdp_agreed", "1");
-      window.dispatchEvent(new Event("printflow-dpdp-change"));
+      localStorage.setItem(BRAND.dpdpStorageKey, "1");
+      window.dispatchEvent(new Event(BRAND.dpdpEventName));
     } catch {}
   };
 
@@ -311,7 +312,7 @@ export default function HomePage() {
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="font-black text-lg sm:text-xl tracking-tight text-[#111114] truncate">
-                  PrintFlow
+                  {BRAND.name}
                 </span>
                 <span className="hidden min-[380px]:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#ff2e63]/10 text-[#ff2e63] shrink-0">
                   QR Se Print
@@ -512,7 +513,7 @@ export default function HomePage() {
                 <div className="flex items-center justify-between mb-2 px-1 text-[11px] font-bold text-slate-700">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#ff2e63]" />
-                    <span>PrintFlow Scan</span>
+                    <span>{BRAND.name} Scan</span>
                   </div>
                   <span className="text-[10px] text-slate-400">Sharma Cyber</span>
                 </div>
@@ -794,7 +795,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. COMPARISON TABLE (WhatsApp vs PrintFlow) */}
+      {/* 8. COMPARISON TABLE (WhatsApp vs ScanAurPrint) */}
       <section id="comparison" className="py-16 px-4 bg-[#fff9ec]/60 border-y border-[#ece3d2]">
         <div className="max-w-4xl mx-auto space-y-4 text-center">
           <span className="text-[#ff2e63] font-black text-xs uppercase tracking-widest">
@@ -810,7 +811,7 @@ export default function HomePage() {
                 <tr>
                   <th className="py-3.5 px-4 sm:px-6">Features</th>
                   <th className="py-3.5 px-4 sm:px-6 text-[#ef4444]">📱 WhatsApp / Pendrive</th>
-                  <th className="py-3.5 px-4 sm:px-6 text-[#10b981]">⚡ PrintFlow QR</th>
+                  <th className="py-3.5 px-4 sm:px-6 text-[#10b981]">⚡ {BRAND.name} QR</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ece3d2]">
@@ -995,7 +996,7 @@ export default function HomePage() {
               <span className="px-3 py-1 bg-slate-100 rounded-lg text-slate-700">BHIM UPI</span>
             </div>
             <p className="text-[11px] text-[#64748b] mt-3 max-w-lg mx-auto">
-              Card aur UPI detail seedha secure banking page par jaati hai. PrintFlow kabhi koi credential store nahi karta.
+              Card aur UPI detail seedha secure banking page par jaati hai. {BRAND.name} kabhi koi credential store nahi karta.
             </p>
           </div>
         </div>
@@ -1136,7 +1137,7 @@ export default function HomePage() {
               <div className="w-7 h-7 rounded-lg bg-[#ff2e63] flex items-center justify-center text-white">
                 <Printer className="w-4 h-4" />
               </div>
-              <span>PrintFlow SaaS</span>
+              <span>{BRAND.legalName}</span>
             </div>
             <p className="text-slate-400 leading-relaxed">
               India&apos;s Zero-Commission QR Self-Service Printing Platform for Cyber Cafes, Photocopy Shops &amp; Stationery Stores.
@@ -1156,7 +1157,7 @@ export default function HomePage() {
           <div className="space-y-2">
             <div className="text-white font-black uppercase tracking-wider text-[11px]">Legal &amp; Policies</div>
             <div className="flex flex-col gap-1.5">
-              <Link href="/about" className="hover:text-white transition">About PrintFlow</Link>
+              <Link href="/about" className="hover:text-white transition">About {BRAND.name}</Link>
               <Link href="/privacy" className="hover:text-white transition">Privacy Policy (DPDP 2023)</Link>
               <Link href="/terms" className="hover:text-white transition">Terms of Service</Link>
               <Link href="/refund" className="hover:text-white transition">Refund &amp; Cancellation</Link>
@@ -1166,8 +1167,8 @@ export default function HomePage() {
           <div className="space-y-2">
             <div className="text-white font-black uppercase tracking-wider text-[11px]">Contact &amp; Support</div>
             <div className="space-y-1.5">
-              <p>Email: support@printflow.in</p>
-              <p>WhatsApp Support: +91 98765 43210</p>
+              <p>Email: {BRAND.supportEmail}</p>
+              <p>WhatsApp Support: {BRAND.whatsappDisplay}</p>
               <p>Mon–Sat • 9:00 AM – 7:00 PM IST</p>
               <Link href="/contact" className="inline-block text-[#ffd22e] font-bold hover:underline pt-1">
                 Open Support Form →
@@ -1177,14 +1178,16 @@ export default function HomePage() {
         </div>
 
         <div className="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-          <div>© 2026 PrintFlow SaaS. Made in India.</div>
+          <div>© 2026 {BRAND.legalName}. Made in India.</div>
           <div>0% Commission • Direct Razorpay &amp; Counter UPI Settlement</div>
         </div>
       </footer>
 
       {/* FLOATING WHATSAPP CHAT WIDGET */}
       <a
-        href="https://wa.me/919876543210?text=Hi%20PrintFlow%2C%20I%20want%20to%20know%20more%20about%20QR%20auto-print%20for%20my%20shop."
+        href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
+          `Hi ${BRAND.name}, I want to know more about QR auto-print for my shop.`
+        )}`}
         target="_blank"
         rel="noreferrer"
         className={`fixed ${
@@ -1391,7 +1394,7 @@ export default function HomePage() {
                     onChange={(e) => setDemoWindowsPc(e.target.checked)}
                     className="mt-0.5 accent-[#ff2e63]"
                   />
-                  <span>I have a Windows PC/laptop to run the PrintFlow Agent.</span>
+                  <span>I have a Windows PC/laptop to run the {BRAND.name} Agent.</span>
                 </label>
 
                 <label className="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer">

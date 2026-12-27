@@ -3,7 +3,7 @@ import crypto from "crypto";
 
 const envKeyId = process.env.RAZORPAY_KEY_ID || "";
 const envKeySecret = process.env.RAZORPAY_KEY_SECRET || "";
-const envWebhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || "printflow_wh_secret";
+const envWebhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || "scanaurprint_wh_secret";
 
 export interface RazorpayCredentials {
   keyId?: string;
@@ -187,9 +187,9 @@ export interface BoundGatewayOrder {
 }
 
 const globalForGatewayOrders = globalThis as unknown as {
-  __printflowGatewayOrders?: Map<string, BoundGatewayOrder>;
+  __scanaurprintGatewayOrders?: Map<string, BoundGatewayOrder>;
 };
-const pendingGatewayOrders = (globalForGatewayOrders.__printflowGatewayOrders ??= new Map<
+const pendingGatewayOrders = (globalForGatewayOrders.__scanaurprintGatewayOrders ??= new Map<
   string,
   BoundGatewayOrder
 >());

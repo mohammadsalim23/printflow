@@ -1,8 +1,8 @@
-# PrintFlow SaaS — Complete Site Flows, Audit & Testing Reference (`SITE_FLOWS_TESTING.md`)
+# ScanAurPrint SaaS — Complete Site Flows, Audit & Testing Reference (`SITE_FLOWS_TESTING.md`)
 
 **Project Root:** `c:\TheSalimLabs\printflow`  
 **Audit Date:** 2026-12-19  
-**Stack:** Next.js 16.5.0 (App Router, Turbopack), React 19.3, Prisma 6.4.0 + PostgreSQL (`printflow`), Tailwind CSS v4, Razorpay, `pdf-lib`, standalone Windows SEA Agent (`agent/PrintFlow-Agent.exe` + `SumatraPDF.exe`).  
+**Stack:** Next.js 16.5.0 (App Router, Turbopack), React 19.3, Prisma 6.4.0 + PostgreSQL (`scanaurprint`), Tailwind CSS v4, Razorpay, `pdf-lib`, standalone Windows SEA Agent (`agent/ScanAurPrint-Agent.exe` + `SumatraPDF.exe`).  
 **Environment Audited:** `ENABLE_MOCK_DB="false"` (Live PostgreSQL), `STORAGE_PROVIDER="local"`, `WAITLIST_MODE="false"`, `NODE_ENV="development"` at `http://localhost:3000`.
 
 > **Audit Policy:** No application source files were modified during this audit. All findings below are grounded in direct codebase inspection and live HTTP/DB test execution against `http://localhost:3000`. Bugs discovered are documented for review before any code changes.
@@ -29,7 +29,7 @@ flowchart TD
     Login --> ActiveDash
 
     ActiveDash -->|"10 Tabs"| DashTabs["Overview | Live Queue | Reports | Payment Setup | Set Price | Shop Settings | QR & Downloads | Plan & Billing | Account & Security | Help"]
-    DashTabs -->|"Download Zip"| AgentZip["GET /api/agent/download -> PrintFlow-Agent.exe + config.json"]
+    DashTabs -->|"Download Zip"| AgentZip["GET /api/agent/download -> ScanAurPrint-Agent.exe + config.json"]
     DashTabs -->|"Export / Delete"| AccountOps["GET /api/account/export | DELETE /api/account"]
 
     Customer["End-Customer (No Login)"] -->|"Scan Shop QR"| Portal["/print/[slug] -> GET /api/shops/[slug]/settings"]
@@ -51,7 +51,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- |
 | **Guest** | None | Landing page, Quick Demo modal, Signup, Login, Password Reset OTP, Contact/Inquiry leads, Waitlist (when enabled), Legal/Setup pages | No SVG/bot CAPTCHA on public forms |
 | **Customer (End-User)** | None (anonymous per-QR portal `/print/[slug]`) | Upload up to 10 PDF/Image files, Image Editor, 4×6 Passport Sheet, 6-template Resume Maker, Price calc, Counter/UPI/Razorpay checkout, Live tracker, Cancel & auto-delete | No customer login/order history across devices (`sessionStorage` only per tab session); Direct UTR auto-approves without shopkeeper verification |
-| **Shop Owner (`OWNER`)** | `printflow_session` HMAC-SHA256 `httpOnly` cookie (7-day TTL) | 10-tab dashboard, Queue Approve/Retry/Cancel, Daybook CSV, Payment Mode & BYO Razorpay keys, Pricing rules, Shop Profile & Printer routing, QR/Agent zip download, Plan upgrade, Data export, Account deletion | `OPERATOR` role is referenced in Prisma schema comment (`role @default("OWNER")`) but has no UI to invite/manage staff operators |
+| **Shop Owner (`OWNER`)** | `scanaurprint_session` HMAC-SHA256 `httpOnly` cookie (7-day TTL) | 10-tab dashboard, Queue Approve/Retry/Cancel, Daybook CSV, Payment Mode & BYO Razorpay keys, Pricing rules, Shop Profile & Printer routing, QR/Agent zip download, Plan upgrade, Data export, Account deletion | `OPERATOR` role is referenced in Prisma schema comment (`role @default("OWNER")`) but has no UI to invite/manage staff operators |
 | **Windows Print Agent** | `apiToken` (`Bearer` / `x-agent-token` / `?token=`) | Heartbeat (`agentLastSeenAt`, `agentMachineName`), Printer discovery (`POST /api/agent/sync-printers`), Job polling (`GET /api/agent/jobs`), Status updates (`QUEUED/PRINTING/PRINTED/FAILED`) | Hardcoded dev backdoor `demo_token_123` active in `getShopByToken` (`src/lib/store.ts:388`) |
 | **Platform Admin** | **Not Implemented** | None — there is no `/admin` route, admin role guard, lead viewer UI, or platform-wide shop suspension/monitoring panel | Full Platform Admin module is missing (leads, shops, subscriptions, and reset tokens can only be inspected directly in PostgreSQL) |
 
@@ -84,8 +84,8 @@ flowchart TD
 | **TC-PAY-03** | Razorpay Webhook Signature | Attacker / Gateway | Send forged `order.paid` webhook without valid signature | `.env` has `RAZORPAY_WEBHOOK_SECRET="rzp_whsec_placeholder"` | `POST /api/webhooks/razorpay` with forged JSON and no `x-razorpay-signature` | `{"event":"order.paid",...}` | Reject forged webhook (`400`/`401`) | Returned **`HTTP 200 {"received":true}`** | **Fail** | **Critical** | Unconfigured webhook secret fails open | **Bug #2:** `webhooks/razorpay/route.ts` skips signature check when env secret is placeholder and shop has no keys |
 | **TC-CONC-01** | Concurrent Counter Approve | Shop Owner | Double-click `Approve & Print` simultaneously | `AWAITING_PAYMENT` job | Fire 2 parallel `POST /api/jobs/[id]/counter-approve` requests via `Promise.all` | Same `jobId` | 1st returns `200`, 2nd returns `409` (already queued) | Both returned **`HTTP 200`** | **Fail** | Medium | Double-click race condition | **Bug #3:** `counter-approve/route.ts` checks `PRINTED`/`PRINTING`/`CANCELLED`, omits `QUEUED` |
 | **TC-AGT-01** | Agent Backdoor Token | Attacker | Poll Sharma Cyber Cafe jobs using hardcoded `demo_token_123` | Server running | `GET /api/agent/jobs?token=demo_token_123` | `token=demo_token_123` | Reject with `HTTP 401` | Returned **`HTTP 200`** with `shopId` & pending jobs | **Fail** | **Critical** | Hardcoded credential backdoor | **Bug #4:** `src/lib/store.ts:388` accepts `demo_token_123` in all environments |
-| **TC-AGT-02** | Agent Physical Spooling | Shop Owner | End-to-end physical print via `PrintFlow-Agent.exe` & SumatraPDF | Windows PC with physical USB printer | Run `install-autostart.bat` -> pay job -> inspect physical paper output & spool purge | Real PDF/Image | Physical paper prints with correct paperSize/duplex/copies & file deleted | Binary `PrintFlow-Agent.exe` & `SumatraPDF.exe` verified present; physical printer hardware not attached in test env | **Blocked** | High | Hardware spooler / locked PDF password | Requires physical Windows printer hardware |
-| **TC-ADM-01** | Platform Admin Flows | Admin | Admin login, shop suspension, lead viewer, platform analytics | None | Search codebase for `/admin` or `role === "ADMIN"` | None | Admin authentication & shop/lead management | **Not Implemented** in codebase | **Not Tested (Missing)** | Medium | Unauthorized admin access | No admin panel or `ADMIN` role exists in PrintFlow |
+| **TC-AGT-02** | Agent Physical Spooling | Shop Owner | End-to-end physical print via `ScanAurPrint-Agent.exe` & SumatraPDF | Windows PC with physical USB printer | Run `install-autostart.bat` -> pay job -> inspect physical paper output & spool purge | Real PDF/Image | Physical paper prints with correct paperSize/duplex/copies & file deleted | Binary `ScanAurPrint-Agent.exe` & `SumatraPDF.exe` verified present; physical printer hardware not attached in test env | **Blocked** | High | Hardware spooler / locked PDF password | Requires physical Windows printer hardware |
+| **TC-ADM-01** | Platform Admin Flows | Admin | Admin login, shop suspension, lead viewer, platform analytics | None | Search codebase for `/admin` or `role === "ADMIN"` | None | Admin authentication & shop/lead management | **Not Implemented** in codebase | **Not Tested (Missing)** | Medium | Unauthorized admin access | No admin panel or `ADMIN` role exists in ScanAurPrint |
 
 ---
 
@@ -108,7 +108,7 @@ flowchart TD
 1. **Unauthenticated Customer File Access (`GET /api/files/[key]`) — CRITICAL**
    - **Affected Module:** `src/app/api/files/[key]/route.ts`
    - **Reproduction:** Create any print job via `POST /api/jobs`, copy `job.fileUrl` (`/api/files/<uuid>.png`), and `GET` it without cookies or agent token -> returns `HTTP 200` with the raw document.
-   - **Recommended Fix:** Require either a valid `Authorization: Bearer <agentToken>` matching the job's `shopId`, or an authenticated `printflow_session` cookie belonging to that shop (or short-lived HMAC-signed URL). Also sanitize `key` against path traversal (`path.basename(key)`).
+   - **Recommended Fix:** Require either a valid `Authorization: Bearer <agentToken>` matching the job's `shopId`, or an authenticated `scanaurprint_session` cookie belonging to that shop (or short-lived HMAC-signed URL). Also sanitize `key` against path traversal (`path.basename(key)`).
 
 2. **Forged Razorpay Webhook Accepted When Secret Unset (`POST /api/webhooks/razorpay`) — CRITICAL**
    - **Affected Module:** `src/app/api/webhooks/razorpay/route.ts` (lines 18–26)
@@ -145,7 +145,7 @@ flowchart TD
 ## 5. Security and Permission-Related Findings
 
 - **Strong Areas:**
-  - `printflow_session` uses HMAC-SHA256 with `crypto.timingSafeEqual`, `httpOnly`, `sameSite: "lax"`, `secure` in production, and 7-day expiry.
+  - `scanaurprint_session` uses HMAC-SHA256 with `crypto.timingSafeEqual`, `httpOnly`, `sameSite: "lax"`, `secure` in production, and 7-day expiry.
   - Passwords use `crypto.scryptSync` with random 16-byte salts and `timingSafeEqual`.
   - Per-shop Razorpay secrets are encrypted at rest with AES-256-GCM (`encryptSecret`/`decryptSecret`), masked in UI responses, and stripped from public `GET /api/shops/[slug]`.
   - Cross-tenant authorization (`session.shopSlug === slug` / `existingJob.shopId === session.shopId`) is enforced on settings, counter-approve, razorpay verify, disconnect-agent, and account deletion.
@@ -160,7 +160,7 @@ flowchart TD
 
 ## 6. Modules That Could Not Be Fully Tested (Blocked / Missing)
 
-1. **Physical Windows Printer Spooling (`agent/PrintFlow-Agent.exe` + `SumatraPDF.exe`):** Code and binaries exist and were rebuilt, but physical paper output, USB printer discovery (`Get-Printer`), and encrypted-PDF unlocking could not be executed in this headless/no-printer test run.
+1. **Physical Windows Printer Spooling (`agent/ScanAurPrint-Agent.exe` + `SumatraPDF.exe`):** Code and binaries exist and were rebuilt, but physical paper output, USB printer discovery (`Get-Printer`), and encrypted-PDF unlocking could not be executed in this headless/no-printer test run.
 2. **Live Third-Party Gateways & Messaging (`Razorpay Live`, `Resend Email`, `Meta WhatsApp Cloud API`):** `.env` uses placeholder/empty credentials (`rzp_test_placeholder`, `RESEND_API_KEY=""`, `WHATSAPP_TOKEN=""`), so live external delivery is **Blocked** until production keys are added.
 3. **Cloudflare R2 Storage (`STORAGE_PROVIDER="r2"`):** Only `local` filesystem storage (`./uploads`) was exercised live.
 4. **Platform Admin Module (`/admin`):** **Not Implemented** in the codebase — no Admin UI or `ADMIN` role exists to manage shops, leads, or subscriptions globally.

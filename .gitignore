@@ -39,7 +39,7 @@ yarn-error.log*
 /uploads
 /temp_print_spool
 /agent/temp_print_spool
-/agent/PrintFlow-Agent.exe
+/agent/ScanAurPrint-Agent.exe
 
 # vercel
 .vercel

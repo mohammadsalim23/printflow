@@ -1,15 +1,16 @@
 import { LegalShell } from "@/components/LegalShell";
+import { BRAND } from "@/lib/brand";
 
 export default function RefundPolicyPage() {
   return (
     <LegalShell
       title="Cancellation & Refund Policy"
-      subtitle="Last updated: 2026 • PrintFlow SaaS & Counter Print Orders"
+      subtitle={`Last updated: 2026 • ${BRAND.legalName} & Counter Print Orders`}
     >
       <section className="space-y-2">
         <h2 className="font-black text-base text-[#111114]">1. SaaS Software Subscriptions (Shopkeepers)</h2>
         <p>
-          PrintFlow offers a free trial (`FREE_TRIAL`) so shop owners can test the printer agent and QR flow on their own hardware before purchasing a paid plan (`₹49 / ₹249 / ₹499 / ₹1,499`).
+          {BRAND.name} offers a free trial (`FREE_TRIAL`) so shop owners can test the printer agent and QR flow on their own hardware before purchasing a paid plan (`₹49 / ₹249 / ₹499 / ₹1,499`).
         </p>
         <p>
           If a paid plan experiences an unresolved technical failure preventing service activation within 7 days of purchase, contact our support desk for a full review and refund to your original payment method within 5–7 business days.

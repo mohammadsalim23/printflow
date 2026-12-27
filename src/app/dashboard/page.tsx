@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CounterQrPoster from "@/components/CounterQrPoster";
+import { BRAND } from "@/lib/brand";
 import {
   Printer,
   IndianRupee,
@@ -840,7 +841,7 @@ export default function ShopkeeperDashboard() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `PrintFlow-Daybook-${shopSlug}-${reportRange}.csv`;
+    link.download = `${BRAND.exportPrefix}-Daybook-${shopSlug}-${reportRange}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -850,7 +851,7 @@ export default function ShopkeeperDashboard() {
   const portalUrl =
     typeof window !== "undefined" ? `${window.location.origin}/print/${shopSlug}` : `/print/${shopSlug}`;
   const siteBaseUrl =
-    typeof window !== "undefined" ? window.location.origin : "https://printflow.in";
+    typeof window !== "undefined" ? window.location.origin : BRAND.url;
   const webhookFullUrl = `${siteBaseUrl}/api/webhooks/razorpay`;
   const isTestRazorpayKey = razorpayKeyId.trim().startsWith("rzp_test_");
 
@@ -890,7 +891,7 @@ export default function ShopkeeperDashboard() {
             <Printer className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <div className="font-black text-sm truncate">{shopName || "PrintFlow"}</div>
+            <div className="font-black text-sm truncate">{shopName || BRAND.name}</div>
             <div className="text-[10px] text-slate-400 font-bold">{TAB_LABELS[activeTab]}</div>
           </div>
         </div>
@@ -916,7 +917,7 @@ export default function ShopkeeperDashboard() {
               <Printer className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <div className="font-black text-white text-base">PrintFlow</div>
+              <div className="font-black text-white text-base">{BRAND.name}</div>
               <div className="text-[10px] text-slate-400 font-bold truncate">{shopName}</div>
             </div>
           </div>
@@ -2140,7 +2141,7 @@ export default function ShopkeeperDashboard() {
                   <Printer className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black">ScanAurPrint Windows Agent</h3>
+                  <h3 className="text-lg font-black">{BRAND.name} Windows Agent</h3>
                   <p className="text-xs text-slate-400">
                     One-click Windows setup • Zero Node.js needed
                   </p>
@@ -2149,7 +2150,7 @@ export default function ShopkeeperDashboard() {
 
               <ol className="list-decimal pl-5 space-y-2 text-xs text-slate-300">
                 <li>Download your pre-configured <strong>.zip</strong> below (contains your shop&apos;s <code>config.json</code> and installer scripts).</li>
-                <li>Right-click the downloaded <strong>.zip</strong> → <strong>Extract All...</strong> into a permanent folder (e.g. <code>C:\ScanAurPrint-Agent</code>).</li>
+                <li>Right-click the downloaded <strong>.zip</strong> → <strong>Extract All...</strong> into a permanent folder (e.g. <code>{BRAND.agentFolderExample}</code>).</li>
                 <li>Open that folder and double-click <strong>install-autostart.bat</strong> once — it downloads the printer engine, starts silently, and auto-runs on every PC restart.</li>
               </ol>
 
@@ -2174,11 +2175,11 @@ export default function ShopkeeperDashboard() {
 
               <a
                 href={`/api/agent/download?shopId=${encodeURIComponent(shopId)}`}
-                download={`ScanAurPrint-Agent-${shopSlug}.zip`}
+                download={`${BRAND.agentZipPrefix}-${shopSlug}.zip`}
                 className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#ff2e63] to-[#ff5722] text-white font-black text-xs shadow-lg flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
-                <span>Download ScanAurPrint-Agent-{shopSlug}.zip</span>
+                <span>Download {BRAND.agentZipPrefix}-{shopSlug}.zip</span>
               </a>
 
               <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
@@ -2395,8 +2396,8 @@ export default function ShopkeeperDashboard() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <a
-                href={`https://wa.me/919876543210?text=${encodeURIComponent(
-                  `Hi PrintFlow Support, I need help with my shop ${shopName} (Shop ID: ${shopId}).`
+                href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
+                  `Hi ${BRAND.name} Support, I need help with my shop ${shopName} (Shop ID: ${shopId}).`
                 )}`}
                 target="_blank"
                 rel="noreferrer"

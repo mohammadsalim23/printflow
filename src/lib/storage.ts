@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
+import { BRAND } from "@/lib/brand";
 
 const UPLOAD_DIR = path.join(process.cwd(), "uploads");
 
@@ -26,7 +27,7 @@ function getS3Config(provider: string): S3Config | null {
     const accountId = (process.env.R2_ACCOUNT_ID || "").trim();
     const accessKeyId = (process.env.R2_ACCESS_KEY_ID || "").trim();
     const secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || "").trim();
-    const bucketName = (process.env.R2_BUCKET_NAME || "printflow-temp-files").trim();
+    const bucketName = (process.env.R2_BUCKET_NAME || BRAND.storageBucketDefault).trim();
     const publicUrl = (process.env.R2_PUBLIC_URL || "").trim();
     if (!accountId || !accessKeyId || !secretAccessKey) return null;
     return {
@@ -44,7 +45,7 @@ function getS3Config(provider: string): S3Config | null {
     const host = rawEndpoint.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
     const accessKeyId = (process.env.S3_ACCESS_KEY_ID || "").trim();
     const secretAccessKey = (process.env.S3_SECRET_ACCESS_KEY || "").trim();
-    const bucketName = (process.env.S3_BUCKET_NAME || "printflow-temp-files").trim();
+    const bucketName = (process.env.S3_BUCKET_NAME || BRAND.storageBucketDefault).trim();
     const publicUrl = (process.env.S3_PUBLIC_URL || "").trim();
     const inferredRegion = host.match(/^s3\.([^.]+)\.backblazeb2\.com$/i)?.[1] || "us-east-1";
     const region = (process.env.S3_REGION || inferredRegion).trim();

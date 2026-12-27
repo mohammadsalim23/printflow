@@ -13,6 +13,7 @@ import {
 } from "@/lib/auth";
 import { StorageService } from "@/lib/storage";
 import { calculatePlanCheckoutAmount, PLAN_META } from "@/lib/plans";
+import { BRAND } from "@/lib/brand";
 
 export interface DemoShopData {
   id: string;
@@ -119,7 +120,7 @@ export const FALLBACK_SHARMA_SHOP: DemoShopData = {
   slug: "sharma-cyber-cafe",
   name: "Sharma Cyber Cafe & Xerox Center",
   ownerName: "Rakesh Sharma",
-  email: "sharma@printflow.in",
+  email: BRAND.demoEmail,
   phone: "+91 98765 43210",
   address: "Shop No. 4, College Road, Opp. University Gate",
   city: "Delhi",
@@ -181,32 +182,32 @@ interface MemoryLead {
 }
 
 const globalForStore = globalThis as unknown as {
-  __printflowJobs?: Map<string, InMemoryJob>;
-  __printflowShops?: Map<string, DemoShopData>;
-  __printflowUsers?: Map<string, InMemoryUser>;
-  __printflowShopSecrets?: Map<string, ShopGatewaySecrets>;
-  __printflowResetTokens?: Map<string, MemoryResetToken>;
-  __printflowLeads?: MemoryLead[];
-  __printflowLastCleanupAt?: number;
+  __scanaurprintJobs?: Map<string, InMemoryJob>;
+  __scanaurprintShops?: Map<string, DemoShopData>;
+  __scanaurprintUsers?: Map<string, InMemoryUser>;
+  __scanaurprintShopSecrets?: Map<string, ShopGatewaySecrets>;
+  __scanaurprintResetTokens?: Map<string, MemoryResetToken>;
+  __scanaurprintLeads?: MemoryLead[];
+  __scanaurprintLastCleanupAt?: number;
 };
 
-const memoryShopSecrets = (globalForStore.__printflowShopSecrets ??= new Map<string, ShopGatewaySecrets>());
-const memoryResetTokens = (globalForStore.__printflowResetTokens ??= new Map<string, MemoryResetToken>());
-const memoryLeads = (globalForStore.__printflowLeads ??= []);
+const memoryShopSecrets = (globalForStore.__scanaurprintShopSecrets ??= new Map<string, ShopGatewaySecrets>());
+const memoryResetTokens = (globalForStore.__scanaurprintResetTokens ??= new Map<string, MemoryResetToken>());
+const memoryLeads = (globalForStore.__scanaurprintLeads ??= []);
 
-const memoryJobs = (globalForStore.__printflowJobs ??= new Map<string, InMemoryJob>());
-const memoryShops = (globalForStore.__printflowShops ??= new Map<string, DemoShopData>([
+const memoryJobs = (globalForStore.__scanaurprintJobs ??= new Map<string, InMemoryJob>());
+const memoryShops = (globalForStore.__scanaurprintShops ??= new Map<string, DemoShopData>([
   [FALLBACK_SHARMA_SHOP.slug, FALLBACK_SHARMA_SHOP],
 ]));
 
-const memoryUsers = (globalForStore.__printflowUsers ??= new Map<string, InMemoryUser>([
+const memoryUsers = (globalForStore.__scanaurprintUsers ??= new Map<string, InMemoryUser>([
   [
-    "sharma@printflow.in",
+    BRAND.demoEmail,
     {
       id: "user_sharma_001",
       shopId: FALLBACK_SHARMA_SHOP.id,
       name: "Rakesh Sharma",
-      email: "sharma@printflow.in",
+      email: BRAND.demoEmail,
       phone: "+91 98765 43210",
       passwordHash: hashPassword("demo1234"),
       role: "OWNER",
@@ -962,12 +963,12 @@ export class JobStore {
     const now = Date.now();
     if (
       !force &&
-      globalForStore.__printflowLastCleanupAt &&
-      now - globalForStore.__printflowLastCleanupAt < 30_000
+      globalForStore.__scanaurprintLastCleanupAt &&
+      now - globalForStore.__scanaurprintLastCleanupAt < 30_000
     ) {
       return 0;
     }
-    globalForStore.__printflowLastCleanupAt = now;
+    globalForStore.__scanaurprintLastCleanupAt = now;
 
     const cutoffMs = now - maxAgeMs;
     const cutoffDate = new Date(cutoffMs);

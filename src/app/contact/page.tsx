@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { LegalShell } from "@/components/LegalShell";
 import { CheckCircle2, Mail, Phone, Send, Clock } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -59,7 +60,7 @@ export default function ContactPage() {
   return (
     <LegalShell
       title="Contact & Support"
-      subtitle="PrintFlow Helpdesk • Shop Onboarding, Billing & Technical Support"
+      subtitle={`${BRAND.name} Helpdesk • Shop Onboarding, Billing & Technical Support`}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
@@ -70,11 +71,11 @@ export default function ContactPage() {
           <div className="space-y-3 bg-[#fff9ec] border border-[#ece3d2] rounded-2xl p-4 text-xs">
             <div className="flex items-center gap-2.5 font-bold text-[#111114]">
               <Mail className="w-4 h-4 text-[#ff2e63]" />
-              <span>support@printflow.in</span>
+              <span>{BRAND.supportEmail}</span>
             </div>
             <div className="flex items-center gap-2.5 font-bold text-[#111114]">
               <Phone className="w-4 h-4 text-emerald-600" />
-              <span>+91 98765 43210 (WhatsApp / Call)</span>
+              <span>{BRAND.whatsappDisplay} (WhatsApp / Call)</span>
             </div>
             <div className="flex items-center gap-2.5 text-slate-600 font-medium">
               <Clock className="w-4 h-4 text-slate-500" />

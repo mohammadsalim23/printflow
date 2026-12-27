@@ -12,6 +12,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -62,7 +63,7 @@ export default function WaitlistLanding() {
             </div>
             <div>
               <span className="font-black text-lg tracking-tight text-[#111114]">
-                PrintFlow
+                {BRAND.name}
               </span>
               <span className="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#ff2e63]/10 text-[#ff2e63]">
                 Early Access
@@ -179,7 +180,7 @@ export default function WaitlistLanding() {
       {/* Minimal Footer */}
       <footer className="border-t border-[#ece3d2] bg-white/70 py-5 px-4 text-xs text-slate-500">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-          <span>© 2026 PrintFlow. All rights reserved.</span>
+          <span>© 2026 {BRAND.name}. All rights reserved.</span>
           <Link href="/privacy" className="font-bold text-slate-600 hover:text-[#ff2e63] transition">
             Privacy Policy
           </Link>

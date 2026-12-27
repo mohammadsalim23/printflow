@@ -4,6 +4,8 @@
  * BREVO_API_KEY / RESEND_API_KEY or WHATSAPP_TOKEN / WHATSAPP_PHONE_NUMBER_ID are not set.
  */
 
+import { BRAND } from "@/lib/brand";
+
 export interface NotificationResult {
   delivered: boolean;
   channel: "email" | "whatsapp";
@@ -70,7 +72,7 @@ export async function sendEmailNotification(params: {
 
   const brevoKey = process.env.BREVO_API_KEY?.trim();
   const resendKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.EMAIL_FROM?.trim() || "PrintFlow <onboarding@resend.dev>";
+  const from = process.env.EMAIL_FROM?.trim() || `${BRAND.name} <onboarding@resend.dev>`;
 
   if (brevoKey) {
     const sender = parseEmailSender(from);
@@ -240,15 +242,15 @@ export async function notifyShopWelcome(params: {
   const safeShopId = escapeHtml(params.shopId);
   const safeSlug = escapeHtml(params.slug);
   const safeCounter = escapeHtml(params.counterCode);
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://printflow.in";
+  const baseUrl = BRAND.url;
   const portalUrl = `${baseUrl}/print/${safeSlug}`;
 
-  const subject = `Welcome to PrintFlow — Your Shop ID: ${params.shopId}`;
+  const subject = `Welcome to ${BRAND.name} — Your Shop ID: ${params.shopId}`;
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #ece3d2;border-radius:16px;background:#fffdf8;">
-      <h2 style="color:#ff2e63;margin:0 0 8px;">Welcome to PrintFlow, ${safeOwner}!</h2>
+      <h2 style="color:#ff2e63;margin:0 0 8px;">Welcome to ${BRAND.name}, ${safeOwner}!</h2>
       <p style="color:#334155;font-size:14px;line-height:1.6;">
-        Your shop <strong>${safeShop}</strong> has been registered on PrintFlow (${escapeHtml(params.plan)}).
+        Your shop <strong>${safeShop}</strong> has been registered on ${BRAND.name} (${escapeHtml(params.plan)}).
       </p>
       <div style="background:#fff9ec;border:1px solid #f0e2ba;border-radius:12px;padding:16px;margin:16px 0;font-size:13px;">
         <div><strong>Shop ID:</strong> <code>${safeShopId}</code></div>
@@ -269,7 +271,7 @@ export async function notifyShopWelcome(params: {
     to: params.email,
     subject,
     html,
-    text: `Welcome to PrintFlow, ${params.ownerName}! Shop: ${params.shopName} | Shop ID: ${params.shopId} | Counter Code: ${params.counterCode} | Portal: ${portalUrl}`,
+    text: `Welcome to ${BRAND.name}, ${params.ownerName}! Shop: ${params.shopName} | Shop ID: ${params.shopId} | Counter Code: ${params.counterCode} | Portal: ${portalUrl}`,
   });
 }
 
@@ -289,12 +291,12 @@ export async function notifyPlanInvoice(params: {
   const safePaymentId = escapeHtml(params.paymentId);
   const safeCoupon = params.couponCode ? escapeHtml(params.couponCode) : "";
 
-  const subject = `PrintFlow Invoice & Plan Activated — ${params.planName} (₹${params.amount})`;
+  const subject = `${BRAND.name} Invoice & Plan Activated — ${params.planName} (₹${params.amount})`;
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #ece3d2;border-radius:16px;background:#fffdf8;">
       <h2 style="color:#10b981;margin:0 0 8px;">Plan Activated ✓</h2>
       <p style="color:#334155;font-size:14px;">
-        Hi ${safeOwner}, your PrintFlow subscription for <strong>${safeShop}</strong> is now active.
+        Hi ${safeOwner}, your ${BRAND.name} subscription for <strong>${safeShop}</strong> is now active.
       </p>
       <div style="background:#fff9ec;border:1px solid #f0e2ba;border-radius:12px;padding:16px;margin:16px 0;font-size:13px;line-height:1.8;">
         <div><strong>Shop ID:</strong> <code>${escapeHtml(params.shopId)}</code></div>
@@ -304,7 +306,7 @@ export async function notifyPlanInvoice(params: {
         <div><strong>Payment ID:</strong> <code>${safePaymentId}</code></div>
       </div>
       <p style="color:#64748b;font-size:12px;">
-        Thank you for choosing PrintFlow. Customer printouts paid via your own Razorpay keys settle directly into your merchant account with 0% commission.
+        Thank you for choosing ${BRAND.name}. Customer printouts paid via your own Razorpay keys settle directly into your merchant account with 0% commission.
       </p>
     </div>
   `;
@@ -313,7 +315,7 @@ export async function notifyPlanInvoice(params: {
     to: params.email,
     subject,
     html,
-    text: `PrintFlow Plan Activated for ${params.shopName} (${params.shopId}). Plan: ${params.planName}, Paid: INR ${params.amount.toFixed(2)}, Payment ID: ${params.paymentId}`,
+    text: `${BRAND.name} Plan Activated for ${params.shopName} (${params.shopId}). Plan: ${params.planName}, Paid: INR ${params.amount.toFixed(2)}, Payment ID: ${params.paymentId}`,
   });
 }
 
@@ -322,12 +324,12 @@ export async function notifyPasswordResetOtp(params: {
   otpCode: string;
 }) {
   const safeOtp = escapeHtml(params.otpCode);
-  const subject = `PrintFlow Password Reset Code: ${params.otpCode}`;
+  const subject = `${BRAND.name} Password Reset Code: ${params.otpCode}`;
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #ece3d2;border-radius:16px;background:#fffdf8;">
       <h2 style="color:#ff2e63;margin:0 0 8px;">Password Reset OTP</h2>
       <p style="color:#334155;font-size:14px;line-height:1.6;">
-        Use the 6-digit code below to reset your PrintFlow shopkeeper password. This code expires in <strong>15 minutes</strong>.
+        Use the 6-digit code below to reset your ${BRAND.name} shopkeeper password. This code expires in <strong>15 minutes</strong>.
       </p>
       <div style="background:#fff9ec;border:1px solid #f0e2ba;border-radius:12px;padding:18px;margin:16px 0;text-align:center;font-size:28px;font-weight:bold;letter-spacing:6px;color:#0f172a;">
         <code>${safeOtp}</code>
@@ -342,7 +344,7 @@ export async function notifyPasswordResetOtp(params: {
     to: params.email,
     subject,
     html,
-    text: `Your PrintFlow password reset OTP is ${params.otpCode} (valid for 15 minutes).`,
+    text: `Your ${BRAND.name} password reset OTP is ${params.otpCode} (valid for 15 minutes).`,
   });
 }
 
@@ -354,7 +356,7 @@ export async function notifyPrintCompleted(params: {
   totalAmount: number;
 }) {
   if (!params.customerPhone?.trim()) return null;
-  const message = `PrintFlow Alert (${params.shopName}): Your print job #${params.jobId} ("${params.fileName}", ₹${params.totalAmount.toFixed(
+  const message = `${BRAND.name} Alert (${params.shopName}): Your print job #${params.jobId} ("${params.fileName}", ₹${params.totalAmount.toFixed(
     2
   )}) is PRINTED and ready for pickup at the counter. Your temporary file has been auto-deleted for privacy.`;
 

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { BRAND } from "@/lib/brand";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://printflow.in").replace(/\/$/, "");
+  const baseUrl = BRAND.url;
   const isWaitlistMode = process.env.WAITLIST_MODE?.trim().toLowerCase() === "true";
 
   const routes = isWaitlistMode

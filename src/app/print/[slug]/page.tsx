@@ -28,6 +28,7 @@ import {
   Camera,
   SlidersHorizontal,
 } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 import { inspectPrintFile } from "@/lib/file-inspect";
 import ImageEditorModal from "@/components/ImageEditorModal";
 import PassportPhotoModal from "@/components/PassportPhotoModal";
@@ -199,7 +200,7 @@ function CustomerPrintPortalContent({
   // Restore active order from sessionStorage on mobile browser reload (e.g. during UPI app switch)
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const storageKey = `printflow_active_jobs_${slug}`;
+    const storageKey = `${BRAND.activeJobsKeyPrefix}${slug}`;
     const savedRaw = sessionStorage.getItem(storageKey);
     if (!savedRaw) return;
     try {
@@ -450,7 +451,7 @@ function CustomerPrintPortalContent({
       }
     });
     if (typeof window !== "undefined") {
-      sessionStorage.removeItem(`printflow_active_jobs_${slug}`);
+      sessionStorage.removeItem(`${BRAND.activeJobsKeyPrefix}${slug}`);
     }
     setSelectedFiles([]);
     setSubmittedJobs([]);
@@ -512,7 +513,7 @@ function CustomerPrintPortalContent({
         setUpiUtr("");
         if (typeof window !== "undefined") {
           sessionStorage.setItem(
-            `printflow_active_jobs_${slug}`,
+            `${BRAND.activeJobsKeyPrefix}${slug}`,
             JSON.stringify(createdList.map((j) => j.id))
           );
         }
@@ -986,7 +987,7 @@ function CustomerPrintPortalContent({
                               src={`/api/qr/upi?pa=${encodeURIComponent(
                                 shop.upiId
                               )}&pn=${encodeURIComponent(
-                                shop.name || "PrintFlow Shop"
+                                shop.name || `${BRAND.name} Shop`
                               )}&am=${totalSubmittedAmount.toFixed(2)}&tn=${primaryJob.id}`}
                               alt="UPI QR"
                               className="w-44 h-44 mx-auto object-contain"
@@ -1030,7 +1031,7 @@ function CustomerPrintPortalContent({
                         {shop.upiId && (
                           <a
                             href={`upi://pay?pa=${encodeURIComponent(shop.upiId)}&pn=${encodeURIComponent(
-                              shop.name || "PrintFlow Shop"
+                              shop.name || `${BRAND.name} Shop`
                             )}&am=${totalSubmittedAmount.toFixed(2)}&tn=${primaryJob.id}&cu=INR`}
                             className="w-full py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5"
                           >

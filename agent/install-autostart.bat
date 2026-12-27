@@ -12,13 +12,13 @@ if not exist "%~dp0bin" mkdir "%~dp0bin"
 for /f "usebackq delims=" %%U in (`powershell -NoProfile -Command "(Get-Content 'config.json' -Raw | ConvertFrom-Json).agentExeUrl"`) do set "AGENT_EXE_URL=%%U"
 for /f "usebackq delims=" %%U in (`powershell -NoProfile -Command "(Get-Content 'config.json' -Raw | ConvertFrom-Json).sumatraExeUrl"`) do set "SUMATRA_EXE_URL=%%U"
 
-if not exist "%~dp0PrintFlow-Agent.exe" (
+if not exist "%~dp0ScanAurPrint-Agent.exe" (
     if defined AGENT_EXE_URL (
-        echo [1/3] Downloading PrintFlow-Agent.exe ^(one-time setup^)...
+        echo [1/3] Downloading ScanAurPrint-Agent.exe ^(one-time setup^)...
         where curl.exe >nul 2>nul && (
-            curl.exe -fL --progress-bar "%AGENT_EXE_URL%" -o "%~dp0PrintFlow-Agent.exe.tmp" && move /y "%~dp0PrintFlow-Agent.exe.tmp" "%~dp0PrintFlow-Agent.exe" >nul
+            curl.exe -fL --progress-bar "%AGENT_EXE_URL%" -o "%~dp0ScanAurPrint-Agent.exe.tmp" && move /y "%~dp0ScanAurPrint-Agent.exe.tmp" "%~dp0ScanAurPrint-Agent.exe" >nul
         ) || (
-            powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri '%AGENT_EXE_URL%' -OutFile 'PrintFlow-Agent.exe.tmp' -UseBasicParsing; Move-Item -Force 'PrintFlow-Agent.exe.tmp' 'PrintFlow-Agent.exe'"
+            powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri '%AGENT_EXE_URL%' -OutFile 'ScanAurPrint-Agent.exe.tmp' -UseBasicParsing; Move-Item -Force 'ScanAurPrint-Agent.exe.tmp' 'ScanAurPrint-Agent.exe'"
         )
     )
 )
@@ -38,12 +38,12 @@ echo [3/3] Setting up silent background launch every time Windows starts...
 
 set SCRIPT_DIR=%~dp0
 set VBS_TARGET=%SCRIPT_DIR%run-silent.vbs
-set SHORTCUT_PATH=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\PrintFlow-Agent.lnk
+set SHORTCUT_PATH=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\ScanAurPrint-Agent.lnk
 
 powershell -NoProfile -Command "$ws = New-Object -ComObject WScript.Shell; $s = $ws.CreateShortcut('%SHORTCUT_PATH%'); $s.TargetPath = 'wscript.exe'; $s.Arguments = '\"%VBS_TARGET%\"'; $s.WorkingDirectory = '%SCRIPT_DIR%'; $s.Save()"
 
 if %ERRORLEVEL% equ 0 (
-    taskkill /F /IM PrintFlow-Agent.exe >nul 2>nul
+    taskkill /F /IM ScanAurPrint-Agent.exe >nul 2>nul
     wscript.exe "%VBS_TARGET%"
     echo.
     echo [SUCCESS] ScanAurPrint Agent is now running in the background and will auto-start on boot!

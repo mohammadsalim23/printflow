@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { JobStore } from "@/lib/store";
 import { attachSessionCookie } from "@/lib/auth";
 import { notifyShopWelcome } from "@/lib/notifications";
+import { BRAND } from "@/lib/brand";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const INDIAN_PHONE_REGEX = /^[6-9]\d{9}$/;
@@ -75,7 +76,7 @@ export async function POST(request: NextRequest) {
 
     if (windowsPcConfirmed !== true) {
       return NextResponse.json(
-        { error: "Please confirm that you have a Windows PC/laptop for the PrintFlow Printer Agent." },
+        { error: `Please confirm that you have a Windows PC/laptop for the ${BRAND.name} Printer Agent.` },
         { status: 400 }
       );
     }

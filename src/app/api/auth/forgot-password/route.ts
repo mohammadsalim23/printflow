@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { JobStore } from "@/lib/store";
+import { BRAND } from "@/lib/brand";
 import {
   getNotificationCapabilities,
   notifyPasswordResetOtp,
@@ -109,7 +110,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    console.log(`[PrintFlow Password Reset] OTP issued for account: ${otpRes.email}`);
+    console.log(`[${BRAND.name} Password Reset] OTP issued for account: ${otpRes.email}`);
 
     if (otpRes.email) {
       await notifyPasswordResetOtp({

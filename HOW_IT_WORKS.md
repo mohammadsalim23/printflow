@@ -1,8 +1,8 @@
-# PrintFlow — Complete Step-by-Step Operations & Money-Flow Guide
+# ScanAurPrint — Complete Step-by-Step Operations & Money-Flow Guide
 
-This guide explains how **PrintFlow** works end-to-end for all three participants:
-1. **You — SaaS Website Owner** (platform operator running PrintFlow)
-2. **Your Customer — Cyber Café / Xerox Shopkeeper** (subscribes to a PrintFlow plan)
+This guide explains how **ScanAurPrint** works end-to-end for all three participants:
+1. **You — SaaS Website Owner** (platform operator running ScanAurPrint)
+2. **Your Customer — Cyber Café / Xerox Shopkeeper** (subscribes to a ScanAurPrint plan)
 3. **End-Users — Walk-in Print Customers** (scan the counter QR, upload files, pay, and collect prints)
 
 ---
@@ -11,7 +11,7 @@ This guide explains how **PrintFlow** works end-to-end for all three participant
 
 ```mermaid
 flowchart LR
-    U["End-User Phone (/print/slug)"] -->|1. Upload PDF/Photo + Settings| API["PrintFlow Cloud API (Next.js)"]
+    U["End-User Phone (/print/slug)"] -->|1. Upload PDF/Photo + Settings| API["ScanAurPrint Cloud API (Next.js)"]
     API -->|2. Store Temp File| ST["Storage (Local ./uploads or Cloudflare R2)"]
     API -->|3. Save Job & Calculate ₹| DB["PostgreSQL (Prisma)"]
     U -->|4a. Pay Online / UPI| PAY["UPI QR / Razorpay Webhook"]
@@ -51,7 +51,7 @@ flowchart LR
    - A unique **Shop ID** (e.g. `PF-CITYXE-7165`), URL slug (`/print/city-xerox-hub`), **Counter Code**, and secret **Agent Token**.
    - Default `PricingRule` rows (`A4` & `Legal`, B&W/Colour, Single/Duplex).
    - A `Subscription` row with `startsAt` and `expiresAt`.
-   - An authenticated session cookie (`printflow_session`), signing them straight into `/dashboard`.
+   - An authenticated session cookie (`scanaurprint_session`), signing them straight into `/dashboard`.
 3. **Automatic Subscription Enforcement**:
    - Every time an end-user tries to upload a document (`POST /api/jobs`), `isShopSubscriptionActive()` verifies `shop.status === "ACTIVE"` and `subscriptionExpiresAt > now`.
    - If expired or suspended, uploads return **HTTP `402`** with a renewal notice.
@@ -63,7 +63,7 @@ flowchart LR
 ## 3. How It Works for Your Customer (Shopkeeper)
 
 ### Step 1: Register & Log In
-- Register at `/signup` or log in at `/login` using **Email or Shop ID + Password** *(Demo account: `sharma@printflow.in` / `demo1234`)*.
+- Register at `/signup` or log in at `/login` using **Email or Shop ID + Password** *(Demo account: `sharma@scanaurprint.in` / `demo1234`)*.
 - Inside `/dashboard`, the shopkeeper sees their **Shop ID**, **Counter Code**, **Plan & Expiry**, and live incoming queue.
 
 ### Step 2: Configure Shop Rates, UPI ID & Default Printers
@@ -82,7 +82,7 @@ flowchart LR
 ### Step 3: Connect the Shop Windows PC (One-Time Setup)
 1. Click **Connect Printer** on `/dashboard` and download the personalized zip (`/api/agent/download`), which already embeds that shop's `apiUrl`, `shopId`, and secret `agentToken` inside `config.json`.
 2. Extract the zip on the shop's Windows PC and double-click:
-   - `start-agent.bat` (or `PrintFlow-Agent.exe` if compiled via `npm run agent:build-exe`) to run right away.
+   - `start-agent.bat` (or `ScanAurPrint-Agent.exe` if compiled via `npm run agent:build-exe`) to run right away.
    - `install-autostart.bat` once so the agent starts silently in the background every morning when Windows boots (`run-silent.vbs`).
 3. The agent runs a native Windows PowerShell printer scan (`Get-Printer`) every 20 seconds, automatically detecting all USB/Wi-Fi/LAN printers (Brother, HP, Epson, Canon, etc.) and syncing them to `/dashboard`.
 
@@ -131,7 +131,7 @@ calculatedAmount = max(minimumOrder, chargeableUnits * perPagePrice * copies)
 
 ### B. How End-User Payments Are Credited to the Shopkeeper's Account
 
-PrintFlow supports **3 payment flows**:
+ScanAurPrint supports **3 payment flows**:
 
 | Payment Path | How Money Moves | Verification Trigger | Fee |
 |---|---|---|---|
@@ -152,7 +152,7 @@ Currently, `src/lib/razorpay.ts` uses **one global `RAZORPAY_KEY_ID` / `RAZORPAY
 
 - **Landing Page**: `/`
 - **Shopkeeper Registration**: `/signup`
-- **Shopkeeper Login**: `/login` *(Demo: `sharma@printflow.in` / `demo1234`)*
+- **Shopkeeper Login**: `/login` *(Demo: `sharma@scanaurprint.in` / `demo1234`)*
 - **Shopkeeper Console**: `/dashboard` *(Queue, Reports & CSV Daybook, Rates & UPI, Connect Printer, Counter QR)*
 - **End-User Print Portal**: `/print/<shop-slug>` *(e.g. `/print/sharma-cyber-cafe`)*
-- **Build Standalone Windows `.exe`**: `npm run agent:build-exe` → outputs `agent/PrintFlow-Agent.exe`
+- **Build Standalone Windows `.exe`**: `npm run agent:build-exe` → outputs `agent/ScanAurPrint-Agent.exe`

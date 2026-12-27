@@ -4,6 +4,7 @@ import path from "path";
 import { getSessionFromRequest } from "@/lib/auth";
 import { JobStore } from "@/lib/store";
 import { createZipBuffer, ZipEntryInput } from "@/lib/zip";
+import { BRAND } from "@/lib/brand";
 
 const DEFAULT_AGENT_EXE_URL =
   "https://github.com/Codewithsalim12/printflow/releases/download/agent-v2/PrintFlow-Agent.exe";
@@ -11,7 +12,7 @@ const DEFAULT_SUMATRA_EXE_URL =
   "https://github.com/Codewithsalim12/printflow/releases/download/agent-v2/SumatraPDF.exe";
 
 const AGENT_SCRIPT_FILES = [
-  "printflow-agent.mjs",
+  BRAND.agentScriptName,
   "start-agent.bat",
   "install-autostart.bat",
   "uninstall-autostart.bat",
@@ -90,7 +91,7 @@ export async function GET(request: NextRequest) {
         status: 200,
         headers: {
           "Content-Type": "application/zip",
-          "Content-Disposition": `attachment; filename="ScanAurPrint-Agent-${safeSlug}.zip"`,
+          "Content-Disposition": `attachment; filename="${BRAND.agentZipPrefix}-${safeSlug}.zip"`,
           "Content-Length": zipBuffer.length.toString(),
           "Cache-Control": "no-store",
         },
@@ -115,7 +116,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "application/zip",
-        "Content-Disposition": 'attachment; filename="ScanAurPrint-Agent-v2.zip"',
+        "Content-Disposition": `attachment; filename="${BRAND.agentZipPrefix}-v2.zip"`,
         "Content-Length": zipBuffer.length.toString(),
         "Cache-Control": "no-store",
       },

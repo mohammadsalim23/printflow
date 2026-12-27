@@ -2,7 +2,9 @@ import crypto from "crypto";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
-export const SESSION_COOKIE_NAME = "printflow_session";
+import { BRAND } from "@/lib/brand";
+
+export const SESSION_COOKIE_NAME = BRAND.sessionCookie;
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 2; // 2 days
 
 function getAuthSecret(): string {
@@ -11,7 +13,7 @@ function getAuthSecret(): string {
   if (process.env.NODE_ENV === "production") {
     throw new Error("NEXTAUTH_SECRET environment variable is required in production.");
   }
-  return "printflow_dev_secret_key_change_me_in_production";
+  return "scanaurprint_dev_secret_key_change_me_in_production";
 }
 
 export interface SessionPayload {
@@ -163,9 +165,9 @@ interface AttemptBucket {
 }
 
 const globalForLimiter = globalThis as unknown as {
-  __printflowLoginAttempts?: Map<string, AttemptBucket>;
+  __scanaurprintLoginAttempts?: Map<string, AttemptBucket>;
 };
-const loginAttempts = (globalForLimiter.__printflowLoginAttempts ??= new Map<string, AttemptBucket>());
+const loginAttempts = (globalForLimiter.__scanaurprintLoginAttempts ??= new Map<string, AttemptBucket>());
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOGIN_WINDOW_MS = 10 * 60 * 1000;
 
@@ -235,7 +237,7 @@ export function verifyFileDownloadToken(token: string | null | undefined, key: s
   }
 }
 
-export const CUSTOMER_JOBS_COOKIE_NAME = "printflow_customer_jobs";
+export const CUSTOMER_JOBS_COOKIE_NAME = BRAND.customerJobsCookie;
 const CUSTOMER_JOBS_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 
 function parseCustomerJobsToken(token: string | undefined | null): string[] {

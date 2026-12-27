@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionFromRequest, clearSessionCookie } from "@/lib/auth";
 import { JobStore } from "@/lib/store";
+import { BRAND } from "@/lib/brand";
 
 export async function DELETE(request: NextRequest) {
   try {
@@ -51,7 +52,7 @@ export async function DELETE(request: NextRequest) {
 
     const response = NextResponse.json({
       success: true,
-      message: "Your PrintFlow shop and account data have been permanently deleted.",
+      message: `Your ${BRAND.name} shop and account data have been permanently deleted.`,
     });
     clearSessionCookie(response);
     return response;

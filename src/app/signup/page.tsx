@@ -26,6 +26,7 @@ import {
   Copy,
   Check,
 } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 import { PLAN_CATALOG, calculatePlanCheckoutAmount } from "@/lib/plans";
 
 function ShopSignupContent() {
@@ -97,7 +98,7 @@ function ShopSignupContent() {
     }
 
     if (!windowsPcConfirmed) {
-      setError("Please confirm that you have a Windows PC/laptop for the PrintFlow Printer Agent.");
+      setError(`Please confirm that you have a Windows PC/laptop for the ${BRAND.name} Printer Agent.`);
       return;
     }
 
@@ -164,7 +165,7 @@ function ShopSignupContent() {
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-black text-lg tracking-tight text-[#111114]">PrintFlow</span>
+              <span className="font-black text-lg tracking-tight text-[#111114]">{BRAND.name}</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#ff2e63]/10 text-[#ff2e63]">
                 QR Se Print
               </span>
@@ -603,7 +604,7 @@ function ShopSignupContent() {
                 <span className="flex items-start gap-1.5">
                   <Monitor className="w-3.5 h-3.5 text-[#ff2e63] shrink-0 mt-0.5" />
                   <span>
-                    I confirm I have a <strong>Windows PC / Laptop</strong> connected to my printer (required for the PrintFlow Auto-Print Agent).
+                    I confirm I have a <strong>Windows PC / Laptop</strong> connected to my printer (required for the {BRAND.name} Auto-Print Agent).
                   </span>
                 </span>
               </label>
@@ -617,7 +618,7 @@ function ShopSignupContent() {
                   className="mt-0.5 accent-[#ff2e63]"
                 />
                 <span>
-                  I agree to PrintFlow{" "}
+                  I agree to {BRAND.name}{" "}
                   <Link href="/terms" className="text-[#ff2e63] font-bold hover:underline mx-0.5">
                     Terms of Service
                   </Link>{" "}
@@ -656,7 +657,7 @@ function ShopSignupContent() {
       </main>
 
       <footer className="text-center text-[11px] text-slate-400 py-3">
-        PrintFlow SaaS •{" "}
+        {BRAND.legalName} •{" "}
         <Link href="/setup-guide" className="hover:text-slate-600">Setup Guide</Link> •{" "}
         <Link href="/privacy" className="hover:text-slate-600">Privacy</Link> •{" "}
         <Link href="/terms" className="hover:text-slate-600">Terms</Link> •{" "}

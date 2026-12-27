@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import QRCode from "qrcode";
 import { JobStore } from "@/lib/store";
+import { BRAND } from "@/lib/brand";
 
 export async function GET(
   request: NextRequest,
@@ -35,7 +36,7 @@ export async function GET(
         headers: {
           "Content-Type": "image/png",
           ...(isDownload
-            ? { "Content-Disposition": `attachment; filename="PrintFlow-QR-${slug}.png"` }
+            ? { "Content-Disposition": `attachment; filename="${BRAND.exportPrefix}-QR-${slug}.png"` }
             : {}),
           "Cache-Control": "public, max-age=86400",
         },
@@ -57,7 +58,7 @@ export async function GET(
       headers: {
         "Content-Type": "image/svg+xml",
         ...(isDownload
-          ? { "Content-Disposition": `attachment; filename="PrintFlow-QR-${slug}.svg"` }
+          ? { "Content-Disposition": `attachment; filename="${BRAND.exportPrefix}-QR-${slug}.svg"` }
           : {}),
         "Cache-Control": "public, max-age=86400",
       },
