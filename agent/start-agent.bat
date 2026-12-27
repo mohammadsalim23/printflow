@@ -9,14 +9,29 @@ echo.
 
 if not exist "%~dp0bin" mkdir "%~dp0bin"
 
+for /f "usebackq delims=" %%U in (`powershell -NoProfile -Command "(Get-Content 'config.json' -Raw | ConvertFrom-Json).agentExeUrl"`) do set "AGENT_EXE_URL=%%U"
+for /f "usebackq delims=" %%U in (`powershell -NoProfile -Command "(Get-Content 'config.json' -Raw | ConvertFrom-Json).sumatraExeUrl"`) do set "SUMATRA_EXE_URL=%%U"
+
 if not exist "%~dp0PrintFlow-Agent.exe" (
-    echo Downloading PrintFlow-Agent.exe ^(first-time setup^)...
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $cfg = Get-Content 'config.json' -Raw | ConvertFrom-Json; if ($cfg.agentExeUrl) { try { Invoke-WebRequest -Uri $cfg.agentExeUrl -OutFile 'PrintFlow-Agent.exe' -UseBasicParsing } catch { Write-Host '[WARN] Could not download PrintFlow-Agent.exe:' $_.Exception.Message } }"
+    if defined AGENT_EXE_URL (
+        echo Downloading PrintFlow-Agent.exe ^(first-time setup^)...
+        where curl.exe >nul 2>nul && (
+            curl.exe -fL --progress-bar "%AGENT_EXE_URL%" -o "%~dp0PrintFlow-Agent.exe.tmp" && move /y "%~dp0PrintFlow-Agent.exe.tmp" "%~dp0PrintFlow-Agent.exe" >nul
+        ) || (
+            powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri '%AGENT_EXE_URL%' -OutFile 'PrintFlow-Agent.exe.tmp' -UseBasicParsing; Move-Item -Force 'PrintFlow-Agent.exe.tmp' 'PrintFlow-Agent.exe'"
+        )
+    )
 )
 
 if not exist "%~dp0bin\SumatraPDF.exe" (
-    echo Downloading SumatraPDF.exe ^(first-time setup^)...
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $cfg = Get-Content 'config.json' -Raw | ConvertFrom-Json; if ($cfg.sumatraExeUrl) { try { Invoke-WebRequest -Uri $cfg.sumatraExeUrl -OutFile 'bin\SumatraPDF.exe' -UseBasicParsing } catch { Write-Host '[WARN] Could not download SumatraPDF.exe:' $_.Exception.Message } }"
+    if defined SUMATRA_EXE_URL (
+        echo Downloading SumatraPDF.exe ^(first-time setup^)...
+        where curl.exe >nul 2>nul && (
+            curl.exe -fL --progress-bar "%SUMATRA_EXE_URL%" -o "%~dp0bin\SumatraPDF.exe.tmp" && move /y "%~dp0bin\SumatraPDF.exe.tmp" "%~dp0bin\SumatraPDF.exe" >nul
+        ) || (
+            powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri '%SUMATRA_EXE_URL%' -OutFile 'bin\SumatraPDF.exe.tmp' -UseBasicParsing; Move-Item -Force 'bin\SumatraPDF.exe.tmp' 'bin\SumatraPDF.exe'"
+        )
+    )
 )
 
 if exist "%~dp0PrintFlow-Agent.exe" (
