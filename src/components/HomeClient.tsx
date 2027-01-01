@@ -44,6 +44,7 @@ export default function HomePage() {
   const [showInquiryModal, setShowInquiryModal] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
 
   // Demo Modal state (lightweight instant onboarding)
   const [showDemoModal, setShowDemoModal] = useState(false);
@@ -642,6 +643,53 @@ export default function HomePage() {
             <div className="text-xs font-semibold text-[#cbb9e0] mt-1">Made in India for Bharat</div>
           </div>
         </div>
+      </section>
+
+      {/* 5.5. HOW TO SET UP VIDEO SECTION (Matched to Reference) */}
+      <section id="guide" className="max-w-[1200px] mx-auto px-5 py-12 lg:py-16 text-center">
+        <div className="flex justify-center">
+          <span className="inline-flex items-center gap-1.5 mb-3.5 bg-white border-[1.5px] border-[#e9e2d2] rounded-[22px] px-[15px] py-[7px] text-[11.5px] font-bold text-[#3a3f47] shadow-[0_2px_6px_rgba(17,17,20,0.05)]">
+            🎬 How to Set Up
+          </span>
+        </div>
+        <h2 className="text-[clamp(22px,3.4vw,30px)] font-extrabold tracking-tight text-[#111114]">
+          See the Full Setup in 2 Minutes
+          <span className="block w-[46px] h-[5px] rounded-[5px] bg-[#ffd22e] mx-auto mt-2.5" />
+        </h2>
+        <p className="text-[13px] text-[#6b6870] mt-2 mb-6">
+          Due to the browser autoplay policy, the video starts muted — press the button to turn on sound
+        </p>
+
+        <div className="max-w-[900px] mx-auto rounded-[26px] p-[9px] bg-[linear-gradient(120deg,#ff2e63,#ff2e63_55%,#ff6b35)] shadow-[0_22px_54px_rgba(255,46,99,0.24)]">
+          <div className="relative w-full pt-[56.25%] rounded-[19px] overflow-hidden bg-[#0c0c10]">
+            <iframe
+              className="absolute inset-0 w-full h-full border-0 block"
+              src={`https://www.youtube-nocookie.com/embed/_sg_iBOvDvg?si=EukdfhAK5MOLTfOe&autoplay=1&mute=${videoMuted ? "1" : "0"}&loop=1&playlist=_sg_iBOvDvg&controls=1&rel=0&modestbranding=1&playsinline=1`}
+              title="YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              loading="lazy"
+            />
+            {videoMuted && (
+              <button
+                type="button"
+                aria-label="Turn on video sound"
+                onClick={() => setVideoMuted(false)}
+                className="absolute right-3.5 bottom-3.5 z-[5] inline-flex items-center gap-1.5 bg-[rgba(17,17,20,0.72)] backdrop-blur-[4px] text-white border-[1.5px] border-white/30 rounded-[20px] px-3.5 py-2 text-xs font-bold cursor-pointer hover:bg-[rgba(17,17,20,0.9)] transition"
+              >
+                🔊 Sound On
+              </button>
+            )}
+          </div>
+        </div>
+
+        <p className="text-[12.5px] text-[#6b7280] mt-3.5">
+          If you face any setup problem, reach us directly via{" "}
+          <Link href="/contact" className="underline hover:text-[#ff2e63] transition">
+            Contact Us
+          </Link>
+        </p>
       </section>
 
       {/* 6. HOW IT WORKS (4 Steps, Zero Jhanjhat) */}
