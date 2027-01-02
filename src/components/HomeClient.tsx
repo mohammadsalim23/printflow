@@ -10,7 +10,6 @@ import {
   Zap,
   CheckCircle2,
   Sparkles,
-  ChevronDown,
   Lock,
   Copy,
   Check,
@@ -40,7 +39,6 @@ const getDpdpSnapshot = (): boolean => {
 const getDpdpServerSnapshot = (): boolean => false;
 
 export default function HomePage() {
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [showInquiryModal, setShowInquiryModal] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -241,33 +239,6 @@ export default function HomePage() {
     }
   };
 
-  const faqs = [
-    {
-      q: "QR Se Print kya hai?",
-      a: "QR Se Print ek smart cyber café aur print shop automation software hai. Customer aapki dukaan ka QR code phone se scan karta hai, file upload karta hai, payment karta hai — aur aapke Windows printer se bina computer ko chhue print nikal jata hai. Na WhatsApp mangna, na pendrive virus ka khatra.",
-    },
-    {
-      q: "Customer ko koi app download karni padegi kya?",
-      a: "Bilkul nahi! Customer sirf phone ke camera ya Google Lens se scan karega aur direct chrome/safari browser me khul jayega. Zero download, zero login.",
-    },
-    {
-      q: "Kaun-kaun se printer chalenge? Kya Wi-Fi printer zaroori hai?",
-      a: "Wi-Fi printer ki koi zaroorat nahi hai. Agar aapka printer normal USB cable se aapke Windows PC par print karta hai (HP 1020, Epson L3210, Canon, Brother, etc.), to 100% chalega.",
-    },
-    {
-      q: "Single-sided aur Duplex (Dono taraf) print ka hisaab kaise hoga?",
-      a: "Software me automatic duplex support hai. Agar customer dono side print select karega, to aapke set kiye huye rate (jaise ₹3 dono taraf) ke hisaab se payment banega.",
-    },
-    {
-      q: "Customer ka payment kis account me aayega?",
-      a: "Paisa seedha aapke account me aayega. 0% platform commission hai. Customer counter par cash bhi de sakta hai, shopkeeper screen par bas 1-click 'Approve & Print' dabana hai.",
-    },
-    {
-      q: "Agar internet slow ya band ho gaya to?",
-      a: "Print jobs queue me safe rehti hain. Jaise hi internet connect hoga, Windows agent jobs ko automatically spool karke print kar dega.",
-    },
-  ];
-
   return (
     <div className="min-h-screen text-[#111114] selection:bg-[#ffd22e] selection:text-[#111114]">
       {/* 1. TOP PROMO BANNER (Controlled Promo Bar) */}
@@ -326,11 +297,8 @@ export default function HomePage() {
 
           {/* Nav Links */}
           <nav className="hidden lg:flex items-center gap-1 text-sm font-bold text-[#3a3f47]">
-            <a href="#how-it-works" className="px-2.5 py-1.5 rounded-xl hover:text-[#ff2e63] hover:bg-[#ffd22e]/20 transition">
-              How it works
-            </a>
-            <a href="#features" className="px-2.5 py-1.5 rounded-xl hover:text-[#ff2e63] hover:bg-[#ffd22e]/20 transition">
-              Features
+            <a href="#guide" className="px-2.5 py-1.5 rounded-xl hover:text-[#ff2e63] hover:bg-[#ffd22e]/20 transition">
+              Setup Video
             </a>
             <a href="#pricing" className="px-2.5 py-1.5 rounded-xl hover:text-[#ff2e63] hover:bg-[#ffd22e]/20 transition">
               Pricing
@@ -376,11 +344,8 @@ export default function HomePage() {
         {/* Mobile Nav Drawer */}
         {mobileMenuOpen && (
           <nav className="lg:hidden border-t border-[#ece3d2] bg-[#fffdf8] px-4 py-3 flex flex-col gap-1 text-sm font-bold text-[#3a3f47]">
-            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#ffd22e]/20">
-              How it works
-            </a>
-            <a href="#features" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#ffd22e]/20">
-              Features
+            <a href="#guide" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#ffd22e]/20">
+              Setup Video
             </a>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="px-3 py-2 rounded-xl hover:bg-[#ffd22e]/20">
               Pricing
@@ -646,7 +611,7 @@ export default function HomePage() {
       </section>
 
       {/* 5.5. HOW TO SET UP VIDEO SECTION (Matched to Reference) */}
-      <section id="guide" className="max-w-[1200px] mx-auto px-5 py-12 lg:py-16 text-center">
+      <section id="guide" className="max-w-[1200px] mx-auto px-5 py-12 lg:py-16 text-center scroll-mt-20">
         <div className="flex justify-center">
           <span className="inline-flex items-center gap-1.5 mb-3.5 bg-white border-[1.5px] border-[#e9e2d2] rounded-[22px] px-[15px] py-[7px] text-[11.5px] font-bold text-[#3a3f47] shadow-[0_2px_6px_rgba(17,17,20,0.05)]">
             🎬 How to Set Up
@@ -692,383 +657,188 @@ export default function HomePage() {
         </p>
       </section>
 
-      {/* 6. HOW IT WORKS (4 Steps, Zero Jhanjhat) */}
-      <section id="how-it-works" className="py-16 px-4 bg-[#fff9ec]/60 border-b border-[#ece3d2]">
-        <div className="max-w-6xl mx-auto text-center space-y-4">
-          <span className="text-[#ff2e63] font-black text-xs uppercase tracking-widest">
-            HOW IT WORKS
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#111114]">
-            4 Steps, Zero Jhanjhat
+      {/* 6. PRICING GRID (Matched to QR Se Print UI) */}
+      <section id="pricing" className="max-w-[1200px] mx-auto px-5 py-14 lg:py-20 scroll-mt-20">
+        <div className="text-center">
+          <h2 className="text-[clamp(22px,3.4vw,30px)] font-extrabold tracking-tight text-[#111114]">
+            💰 Choose Your Plan
+            <span className="block w-[46px] h-[5px] rounded-[5px] bg-[#ffd22e] mx-auto mt-2.5" />
           </h2>
-          <p className="text-sm text-[#54595f] max-w-xl mx-auto">
-            Aapki dukaan par sirf ek kaam bacha hai — counter par QR code chipkana. Baaki sab automatic.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 text-center">
-            {/* Step 1 */}
-            <div className="bg-white border-2 border-[#ece3d2] hover:border-[#ffd22e] rounded-2xl p-6 relative transition hover:-translate-y-1 shadow-sm">
-              <span className="w-8 h-8 rounded-full bg-gradient-to-r from-[#ff2e63] to-[#ff6b35] text-white font-black text-sm flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 shadow-md">
-                1
-              </span>
-              <div className="text-4xl my-3">📱</div>
-              <h3 className="font-extrabold text-base text-[#111114]">Customer QR Scan Kare</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                Dukaan ke display par laga QR code customer apne phone camera se scan karta hai.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-white border-2 border-[#ece3d2] hover:border-[#ffd22e] rounded-2xl p-6 relative transition hover:-translate-y-1 shadow-sm">
-              <span className="w-8 h-8 rounded-full bg-gradient-to-r from-[#ff2e63] to-[#ff6b35] text-white font-black text-sm flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 shadow-md">
-                2
-              </span>
-              <div className="text-4xl my-3">📤</div>
-              <h3 className="font-extrabold text-base text-[#111114]">Document Upload Kare</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                PDF, JPG ya photo browser me upload karta hai — koi app download karne ki zaroorat nahi.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-white border-2 border-[#ece3d2] hover:border-[#ffd22e] rounded-2xl p-6 relative transition hover:-translate-y-1 shadow-sm">
-              <span className="w-8 h-8 rounded-full bg-gradient-to-r from-[#ff2e63] to-[#ff6b35] text-white font-black text-sm flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 shadow-md">
-                3
-              </span>
-              <div className="text-4xl my-3">💳</div>
-              <h3 className="font-extrabold text-base text-[#111114]">Payment Kare</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                Online UPI/Card ya counter par cash — aapka roz ka hisaab dashboard par khud ban jata hai.
-              </p>
-            </div>
-
-            {/* Step 4 */}
-            <div className="bg-white border-2 border-[#ece3d2] hover:border-[#ffd22e] rounded-2xl p-6 relative transition hover:-translate-y-1 shadow-sm">
-              <span className="w-8 h-8 rounded-full bg-gradient-to-r from-[#ff2e63] to-[#ff6b35] text-white font-black text-sm flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 shadow-md">
-                4
-              </span>
-              <div className="text-4xl my-3">🖨️</div>
-              <h3 className="font-extrabold text-base text-[#111114]">Print Auto Nikal Jata Hai</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                Shop ka PC print agent job uthata hai aur printer se paper print hokar nikal jata hai.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FEATURES (Poore Dukaan Ka System) */}
-      <section id="features" className="py-16 px-4">
-        <div className="max-w-6xl mx-auto space-y-4 text-center">
-          <span className="text-[#ff2e63] font-black text-xs uppercase tracking-widest">
-            SIRF PRINT NAHI
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#111114]">
-            Poori Dukaan Ka Complete System
-          </h2>
-          <p className="text-sm text-[#54595f] max-w-xl mx-auto">
-            Jo-jo features Indian Xerox shops ko chahiye, sab ek jagah built-in hai.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 text-left">
-            <div className="bg-white border border-[#ece3d2] p-6 rounded-2xl hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#fff2f5] text-[#ff2e63] flex items-center justify-center text-2xl mb-4">
-                📄
-              </div>
-              <h3 className="font-bold text-base text-[#111114]">Multi-File Printing</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                Customer ek saath 5–10 files bheje (PDF + photo mix) — ek single payment me sahi sequence me print.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#ece3d2] p-6 rounded-2xl hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#f5f3ff] text-[#7c3aed] flex items-center justify-center text-2xl mb-4">
-                🔒
-              </div>
-              <h3 className="font-bold text-base text-[#111114]">Aadhaar / Locked PDF Support</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                Password protected e-Aadhaar ya bank statement aate hi mobile screen par password mangega. Zero silent hangup.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#ece3d2] p-6 rounded-2xl hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#eff6ff] text-[#2563eb] flex items-center justify-center text-2xl mb-4">
-                📐
-              </div>
-              <h3 className="font-bold text-base text-[#111114]">Duplex (Both Sides) &amp; Legal</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                Single side (₹2) vs back-to-back duplex (₹3) aur Legal size ke alag pricing rules automatically calculate hote hain.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#ece3d2] p-6 rounded-2xl hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#ecfdf5] text-[#059669] flex items-center justify-center text-2xl mb-4">
-                💳
-              </div>
-              <h3 className="font-bold text-base text-[#111114]">Paisa Seedha Aapke Account</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                UPI aur online payment seedha aapke account me. 0% platform commission, unlimited print jobs.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#ece3d2] p-6 rounded-2xl hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#fef2f2] text-[#dc2626] flex items-center justify-center text-2xl mb-4">
-                🛡️
-              </div>
-              <h3 className="font-bold text-base text-[#111114]">Customer Privacy Auto-Purge</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                Print complete hote hi customer ki file server aur PC se turant permanently delete ho jati hai.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#ece3d2] p-6 rounded-2xl hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#fffbeb] text-[#d97706] flex items-center justify-center text-2xl mb-4">
-                📶
-              </div>
-              <h3 className="font-bold text-base text-[#111114]">Internet Disconnect Safe</h3>
-              <p className="text-xs text-[#54595f] mt-1.5">
-                Internet chala jaye to bhi jobs queue me safe rehti hain. Net wapas aate hi sab bari-bari print ho jata hai.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. COMPARISON TABLE (WhatsApp vs ScanAurPrint) */}
-      <section id="comparison" className="py-16 px-4 bg-[#fff9ec]/60 border-y border-[#ece3d2]">
-        <div className="max-w-4xl mx-auto space-y-4 text-center">
-          <span className="text-[#ff2e63] font-black text-xs uppercase tracking-widest">
-            PEHLE VS AB
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#111114]">
-            WhatsApp aur Pendrive Ka Jamana Gaya
-          </h2>
-
-          <div className="mt-8 bg-white border border-[#ece3d2] rounded-2xl overflow-x-auto shadow-lg">
-            <table className="w-full min-w-[440px] text-left text-xs sm:text-sm">
-              <thead className="bg-[#111114] text-white text-xs uppercase tracking-wider">
-                <tr>
-                  <th className="py-3.5 px-4 sm:px-6">Features</th>
-                  <th className="py-3.5 px-4 sm:px-6 text-[#ef4444]">📱 WhatsApp / Pendrive</th>
-                  <th className="py-3.5 px-4 sm:px-6 text-[#10b981]">⚡ {BRAND.name} QR</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#ece3d2]">
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 sm:px-6 font-bold">File Lena</td>
-                  <td className="py-3 px-4 sm:px-6 text-[#6b7280]">Apna number do, chat dhundo</td>
-                  <td className="py-3 px-4 sm:px-6 font-bold text-[#15803d]">QR scan — zero number share</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 sm:px-6 font-bold">Payment lena</td>
-                  <td className="py-3 px-4 sm:px-6 text-[#6b7280]">Yaad rakho kaun baaki hai</td>
-                  <td className="py-3 px-4 sm:px-6 font-bold text-[#15803d]">Hisaab &amp; Record khud banta hai</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 sm:px-6 font-bold">Shopkeeper ka time</td>
-                  <td className="py-3 px-4 sm:px-6 text-[#6b7280]">Har print me manual download</td>
-                  <td className="py-3 px-4 sm:px-6 font-bold text-[#15803d]">Print khud printer se nikalta hai</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 sm:px-6 font-bold">Virus risk</td>
-                  <td className="py-3 px-4 sm:px-6 text-[#ef4444] font-medium">Pendrive = Bada khatra</td>
-                  <td className="py-3 px-4 sm:px-6 font-bold text-[#15803d]">Zero — safe phone cloud scan</td>
-                </tr>
-                <tr className="hover:bg-slate-50">
-                  <td className="py-3 px-4 sm:px-6 font-bold">Platform Commission</td>
-                  <td className="py-3 px-4 sm:px-6 text-[#6b7280]">—</td>
-                  <td className="py-3 px-4 sm:px-6 font-bold text-[#15803d]">0% — Saara paisa aapka</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. TRANSPARENT PRICING GRID (Exact 5 Plans from Reference) */}
-      <section id="pricing" className="py-16 px-4">
-        <div className="max-w-6xl mx-auto space-y-4 text-center">
-          <span className="text-[#ff2e63] font-black text-xs uppercase tracking-widest">
-            PRICING PLANS
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#111114]">
-            Simple, Transparent Pricing
-          </h2>
-          <p className="text-sm text-[#54595f] max-w-xl mx-auto">
+          <p className="text-[13px] text-[#6b6870] mt-2.5 max-w-xl mx-auto">
             All plans include unlimited print jobs, QR customer portal, desktop sync, and zero commission.
           </p>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 pt-8 text-left items-stretch">
-            {/* 1. Free Trial */}
-            <div className="bg-white border-1.5 border-[#ece3d2] rounded-2xl p-5 flex flex-col justify-between shadow-sm relative hover:-translate-y-1 transition">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#10b981] to-[#059669] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">
-                🎉 LAUNCH OFFER
-              </span>
-              <div>
-                <h3 className="font-extrabold text-base text-[#111114]">Free Demo</h3>
-                <div className="text-3xl font-black text-[#ff2e63] my-2">₹0</div>
-                <div className="text-xs font-bold text-slate-800">2 Days access</div>
-                <div className="text-[11px] text-slate-500 mb-4">No card needed, test immediately</div>
-                <ul className="text-xs space-y-2 border-t border-slate-100 pt-3 text-slate-700 font-medium">
-                  <li>✓ Unlimited print jobs</li>
-                  <li>✓ QR customer portal</li>
-                  <li>✓ Desktop auto-print</li>
-                </ul>
-              </div>
-              <Link
-                href="/signup?plan=FREE_TRIAL"
-                className="w-full mt-5 py-2.5 rounded-xl border border-slate-300 font-bold text-xs hover:border-[#ff2e63] hover:text-[#ff2e63] transition text-center block"
-              >
-                Start 2-Day Free Demo
-              </Link>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-7 max-w-[440px] md:max-w-[820px] lg:max-w-none mx-auto items-stretch">
+          {/* 1. Free Demo */}
+          <div className="bg-white border-[1.5px] border-[#ece3d2] rounded-[22px] px-5 py-6 shadow-[0_2px_6px_rgba(17,17,20,0.05)] flex flex-col relative transition hover:-translate-y-1.5 hover:shadow-[0_22px_46px_rgba(17,17,20,0.1)]">
+            <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#10b981] to-[#059669] text-white text-[10.5px] font-extrabold px-3.5 py-1 rounded-full shadow-sm whitespace-nowrap">
+              🎉 LAUNCH OFFER
+            </span>
+            <h3 className="text-[15px] font-extrabold text-center text-[#111114]">🎯 Free Demo</h3>
+            <div className="text-[32px] font-extrabold text-center text-[#ff2e63] tracking-[-1px] my-1.5">
+              ₹0<span className="text-xs font-bold text-[#6b6870] ml-1 tracking-normal">2 days</span>
             </div>
-
-            {/* 2. Monthly */}
-            <div className="bg-white border-1.5 border-[#ece3d2] rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:-translate-y-1 transition">
-              <div>
-                <h3 className="font-extrabold text-base text-[#111114]">Monthly</h3>
-                <div className="text-3xl font-black text-[#ff2e63] my-2">₹49</div>
-                <div className="text-xs font-bold text-slate-800">30 days access</div>
-                <div className="text-[11px] text-slate-500 mb-4">Try it out for a full month</div>
-                <ul className="text-xs space-y-2 border-t border-slate-100 pt-3 text-slate-700 font-medium">
-                  <li>✓ Unlimited print jobs</li>
-                  <li>✓ QR customer portal</li>
-                  <li>✓ Desktop auto-print</li>
-                  <li>✓ Priority support</li>
-                </ul>
-              </div>
-              <Link
-                href="/signup?plan=BASIC"
-                className="w-full mt-5 py-2.5 rounded-xl border border-slate-300 font-bold text-xs hover:border-[#ff2e63] hover:text-[#ff2e63] transition text-center block"
-              >
-                Get Started
-              </Link>
+            <div className="text-[10.5px] font-bold text-center text-[#54595f] mb-3.5">
+              Try it out — without paying anything
             </div>
-
-            {/* 3. 6 Months (MOST POPULAR) */}
-            <div className="bg-white border-2 border-[#ff2e63] rounded-2xl p-5 flex flex-col justify-between shadow-xl shadow-[#ff2e63]/15 relative scale-105 z-10">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#ff2e63] to-[#ff6b35] text-white text-[10px] font-black px-3 py-0.5 rounded-full shadow-md whitespace-nowrap">
-                🔥 MOST POPULAR
-              </span>
-              <div>
-                <h3 className="font-extrabold text-base text-[#111114]">6 Months</h3>
-                <div className="text-3xl font-black text-[#ff2e63] my-2">₹249</div>
-                <div className="text-xs font-bold text-slate-800">180 days access</div>
-                <div className="text-[11px] text-slate-500 mb-4">Half-year top value saver</div>
-                <ul className="text-xs space-y-2 border-t border-slate-100 pt-3 text-slate-700 font-medium">
-                  <li>✓ Unlimited print jobs</li>
-                  <li>✓ QR customer portal</li>
-                  <li>✓ Desktop auto-print</li>
-                  <li>✓ Priority WhatsApp support</li>
-                </ul>
-              </div>
-              <Link
-                href="/signup?plan=STANDARD"
-                className="w-full mt-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff2e63] to-[#e11d48] text-white font-extrabold text-xs shadow-md shadow-[#ff2e63]/30 hover:opacity-95 transition text-center block"
-              >
-                Get Started
-              </Link>
-            </div>
-
-            {/* 4. 1 Year */}
-            <div className="bg-white border-1.5 border-[#ece3d2] rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:-translate-y-1 transition">
-              <div>
-                <h3 className="font-extrabold text-base text-[#111114]">1 Year</h3>
-                <div className="text-3xl font-black text-[#ff2e63] my-2">₹499</div>
-                <div className="text-xs font-bold text-slate-800">365 days access</div>
-                <div className="text-[11px] text-slate-500 mb-4">Best value for regular shops</div>
-                <ul className="text-xs space-y-2 border-t border-slate-100 pt-3 text-slate-700 font-medium">
-                  <li>✓ Unlimited print jobs</li>
-                  <li>✓ QR customer portal</li>
-                  <li>✓ Desktop auto-print</li>
-                  <li>✓ Dedicated phone support</li>
-                </ul>
-              </div>
-              <Link
-                href="/signup?plan=PRO&coupon=PRINT50"
-                className="w-full mt-5 py-2.5 rounded-xl border border-slate-300 font-bold text-xs hover:border-[#ff2e63] hover:text-[#ff2e63] transition text-center block"
-              >
-                Get 50% OFF (₹249)
-              </Link>
-            </div>
-
-            {/* 5. Lifetime */}
-            <div className="bg-white border-1.5 border-[#ece3d2] rounded-2xl p-5 flex flex-col justify-between shadow-sm relative hover:-translate-y-1 transition">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#9333ea] to-[#7e22ce] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">
-                👑 VIP LIFETIME
-              </span>
-              <div>
-                <h3 className="font-extrabold text-base text-[#111114]">Lifetime</h3>
-                <div className="text-3xl font-black text-[#ff2e63] my-2">₹1499</div>
-                <div className="text-xs font-bold text-slate-800">Never expires</div>
-                <div className="text-[11px] text-slate-500 mb-4">Pay once, use forever</div>
-                <ul className="text-xs space-y-2 border-t border-slate-100 pt-3 text-slate-700 font-medium">
-                  <li>✓ Unlimited print jobs</li>
-                  <li>✓ Free future upgrades</li>
-                  <li>✓ Desktop auto-print</li>
-                  <li>✓ VIP priority support</li>
-                </ul>
-              </div>
-              <Link
-                href="/signup?plan=LIFETIME&coupon=PRINT50"
-                className="w-full mt-5 py-2.5 rounded-xl border border-slate-300 font-bold text-xs hover:border-[#9333ea] hover:text-[#9333ea] transition text-center block"
-              >
-                Get 50% OFF (₹749)
-              </Link>
-            </div>
+            <ul className="border-t border-dashed border-[#ece3d2] pt-3.5 mb-4 text-xs leading-[2.1] text-[#333] font-medium">
+              <li>✅ Unlimited print jobs</li>
+              <li>✅ QR customer portal</li>
+              <li>✅ Desktop auto-print</li>
+              <li>✅ Zero commission</li>
+            </ul>
+            <Link
+              href="/signup?plan=FREE_TRIAL"
+              className="mt-auto block text-center py-[13px] px-4 rounded-[14px] bg-[#17171b] text-white font-extrabold text-[13.5px] hover:opacity-90 transition"
+            >
+              Start 2-Day Free Demo
+            </Link>
           </div>
 
-          {/* 100% SECURE PAYMENTS TRUST CARD */}
-          <div className="max-w-2xl mx-auto bg-white border border-[#e2e8f0] rounded-3xl p-6 text-center shadow-sm mt-10">
-            <div className="inline-flex items-center gap-2 text-[#047857] font-bold text-sm">
-              <Lock className="w-4 h-4" />
-              <span>100% Secure Payments via Razorpay &amp; Cashfree</span>
+          {/* 2. Monthly */}
+          <div className="bg-white border-[1.5px] border-[#ece3d2] rounded-[22px] px-5 py-6 shadow-[0_2px_6px_rgba(17,17,20,0.05)] flex flex-col relative transition hover:-translate-y-1.5 hover:shadow-[0_22px_46px_rgba(17,17,20,0.1)]">
+            <h3 className="text-[15px] font-extrabold text-center text-[#111114]">📅 Monthly</h3>
+            <div className="text-[32px] font-extrabold text-center text-[#ff2e63] tracking-[-1px] my-1.5">
+              ₹49<span className="text-xs font-bold text-[#6b6870] ml-1 tracking-normal">/month</span>
             </div>
-            <p className="text-xs text-[#64748b] mt-1 mb-4">
-              Direct UPI, Google Pay, PhonePe, Paytm, Debit Card &amp; Net Banking support.
-            </p>
-            <div className="flex items-center justify-center gap-4 text-xs font-extrabold text-slate-400">
-              <span className="px-3 py-1 bg-slate-100 rounded-lg text-slate-700">RAZORPAY</span>
-              <span>•</span>
-              <span className="px-3 py-1 bg-slate-100 rounded-lg text-slate-700">CASHFREE</span>
-              <span>•</span>
-              <span className="px-3 py-1 bg-slate-100 rounded-lg text-slate-700">BHIM UPI</span>
+            <div className="text-[10.5px] font-bold text-center text-[#54595f] mb-3.5">
+              30 days access — stop whenever you want
             </div>
-            <p className="text-[11px] text-[#64748b] mt-3 max-w-lg mx-auto">
-              Card aur UPI detail seedha secure banking page par jaati hai. {BRAND.name} kabhi koi credential store nahi karta.
-            </p>
+            <ul className="border-t border-dashed border-[#ece3d2] pt-3.5 mb-4 text-xs leading-[2.1] text-[#333] font-medium">
+              <li>✅ Unlimited print jobs</li>
+              <li>✅ QR customer portal</li>
+              <li>✅ Desktop auto-print</li>
+              <li>✅ Priority support</li>
+            </ul>
+            <Link
+              href="/signup?plan=BASIC"
+              className="mt-auto block text-center py-[13px] px-4 rounded-[14px] bg-[#ff2e63] text-white font-extrabold text-[13.5px] shadow-md shadow-[#ff2e63]/25 hover:opacity-95 transition"
+            >
+              Get Started
+            </Link>
+          </div>
+
+          {/* 3. 6 Months (MOST POPULAR) */}
+          <div className="bg-[linear-gradient(#fff0f4_0%,#ffffff_46%)] border-2 border-[#ff2e63] rounded-[22px] px-5 py-6 shadow-[0_20px_50px_rgba(255,46,99,0.2)] flex flex-col relative lg:scale-[1.02] z-10 transition hover:-translate-y-1.5">
+            <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#ff2e63] to-[#ff6b35] text-white text-[10.5px] font-extrabold px-3.5 py-1 rounded-full shadow-[0_4px_12px_rgba(255,46,99,0.35)] whitespace-nowrap">
+              🔥 MOST POPULAR
+            </span>
+            <h3 className="text-[15px] font-extrabold text-center text-[#111114]">⚡ 6 Months</h3>
+            <div className="text-[32px] font-extrabold text-center text-[#ff2e63] tracking-[-1px] my-1.5">
+              ₹249<span className="text-xs font-bold text-[#6b6870] ml-1 tracking-normal">/180 days</span>
+            </div>
+            <div className="text-[10.5px] font-bold text-center text-[#54595f] mb-3.5">
+              Half-year top value saver
+            </div>
+            <div className="bg-[#f8fafc] border border-[#ebe7de] rounded-xl px-3 py-2 text-[11px] font-semibold text-[#50545b] text-center mb-3.5">
+              Best for growing photocopy &amp; cyber shops
+            </div>
+            <ul className="border-t border-dashed border-[#ece3d2] pt-3.5 mb-4 text-xs leading-[2.1] text-[#333] font-medium">
+              <li>✅ Unlimited print jobs</li>
+              <li>✅ QR customer portal</li>
+              <li>✅ Desktop auto-print</li>
+              <li>✅ Priority WhatsApp support</li>
+            </ul>
+            <Link
+              href="/signup?plan=STANDARD"
+              className="mt-auto block text-center py-[13px] px-4 rounded-[14px] bg-[#ff2e63] text-white font-extrabold text-[13.5px] shadow-md shadow-[#ff2e63]/30 hover:opacity-95 transition"
+            >
+              Get Started
+            </Link>
+          </div>
+
+          {/* 4. 1 Year */}
+          <div className="bg-white border-[1.5px] border-[#ece3d2] rounded-[22px] px-5 py-6 shadow-[0_2px_6px_rgba(17,17,20,0.05)] flex flex-col relative transition hover:-translate-y-1.5 hover:shadow-[0_22px_46px_rgba(17,17,20,0.1)]">
+            <h3 className="text-[15px] font-extrabold text-center text-[#111114]">💎 1 Year</h3>
+            <div className="text-[32px] font-extrabold text-center text-[#ff2e63] tracking-[-1px] my-1.5">
+              <span className="text-sm font-semibold text-[#9b9690] line-through mr-1.5 tracking-normal">₹499</span>
+              ₹249<span className="text-xs font-bold text-[#6b6870] ml-1 tracking-normal">/year</span>
+            </div>
+            <div className="text-[10.5px] font-bold text-center text-[#54595f] mb-3.5">
+              Yearly — best value with PRINT50 (50% OFF)
+            </div>
+            <ul className="border-t border-dashed border-[#ece3d2] pt-3.5 mb-4 text-xs leading-[2.1] text-[#333] font-medium">
+              <li>✅ Unlimited print jobs</li>
+              <li>✅ QR customer portal</li>
+              <li>✅ Desktop auto-print</li>
+              <li>✅ Dedicated phone support</li>
+            </ul>
+            <Link
+              href="/signup?plan=PRO&coupon=PRINT50"
+              className="mt-auto block text-center py-[13px] px-4 rounded-[14px] bg-[#ff2e63] text-white font-extrabold text-[13.5px] shadow-md shadow-[#ff2e63]/25 hover:opacity-95 transition"
+            >
+              Get 50% OFF (₹249)
+            </Link>
+          </div>
+
+          {/* 5. Lifetime (BEST VALUE GOLD) */}
+          <div className="bg-[linear-gradient(#fff6dc_0%,#ffffff_46%)] border-[2.5px] border-[#f59e0b] rounded-[22px] px-5 py-6 shadow-[0_20px_48px_rgba(245,158,11,0.28)] flex flex-col relative lg:scale-[1.02] z-10 transition hover:-translate-y-1.5">
+            <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#f59e0b] to-[#d97706] text-white text-[10.5px] font-extrabold px-3.5 py-1 rounded-full shadow-sm whitespace-nowrap">
+              👑 BEST VALUE
+            </span>
+            <h3 className="text-[15px] font-extrabold text-center text-[#111114]">♾️ Lifetime</h3>
+            <div className="text-[32px] font-extrabold text-center text-[#ff2e63] tracking-[-1px] my-1.5">
+              <span className="text-sm font-semibold text-[#9b9690] line-through mr-1.5 tracking-normal">₹1499</span>
+              ₹749<span className="text-xs font-bold text-[#6b6870] ml-1 tracking-normal">one-time</span>
+            </div>
+            <div className="text-[10.5px] font-bold text-center text-[#54595f] mb-3.5">
+              Pay once — for life, no renewal (with PRINT50)
+            </div>
+            <div className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-xl px-3 py-2 text-[11px] font-semibold text-[#166534] text-center mb-3.5">
+              Includes all future updates &amp; VIP priority support
+            </div>
+            <ul className="border-t border-dashed border-[#ece3d2] pt-3.5 mb-4 text-xs leading-[2.1] text-[#333] font-medium">
+              <li>✅ Unlimited print jobs</li>
+              <li>✅ Free future upgrades</li>
+              <li>✅ Desktop auto-print</li>
+              <li>✅ VIP priority support</li>
+            </ul>
+            <Link
+              href="/signup?plan=LIFETIME&coupon=PRINT50"
+              className="mt-auto block text-center py-[13px] px-4 rounded-[14px] bg-gradient-to-r from-[#f59e0b] to-[#d97706] text-white font-extrabold text-[13.5px] shadow-md shadow-[#f59e0b]/30 hover:opacity-95 transition"
+            >
+              Get 50% OFF (₹749)
+            </Link>
           </div>
         </div>
-      </section>
 
-      {/* 10. RECOUP CALCULATOR (Kitne din me wasool?) */}
-      <section className="py-14 px-4 bg-[#fff9ec]/60 border-t border-[#ece3d2]">
-        <div className="max-w-4xl mx-auto text-center space-y-3">
-          <span className="text-[#ff2e63] font-black text-xs uppercase tracking-widest">
-            HISAAB LAGAO
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#111114]">
-            Kitne Din Me Setup Wasool?
-          </h2>
+        {/* Bottom Pricing CTAs */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <Link
+            href="/signup"
+            className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#ff2e63] to-[#ff6b35] text-white font-extrabold text-sm shadow-lg shadow-[#ff2e63]/25 hover:opacity-95 transition"
+          >
+            🚀 Setup Now
+          </Link>
+          <button
+            type="button"
+            onClick={openDemoModal}
+            className="px-6 py-3.5 rounded-full bg-white border-[1.5px] border-[#ece3d2] text-[#111114] font-extrabold text-sm hover:border-[#ff2e63] hover:text-[#ff2e63] transition cursor-pointer"
+          >
+            🎯 Try Now — Demo
+          </button>
+        </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 text-center">
-            <div className="bg-white border border-[#ece3d2] p-4 rounded-2xl">
-              <div className="text-3xl font-black text-[#ff2e63]">15</div>
-              <div className="text-xs text-[#54595f] mt-1 font-semibold">Roz ke print (min.)</div>
-            </div>
-            <div className="bg-white border border-[#ece3d2] p-4 rounded-2xl">
-              <div className="text-3xl font-black text-[#ff2e63]">₹75</div>
-              <div className="text-xs text-[#54595f] mt-1 font-semibold">Roz ki kamai (15 × ₹5)</div>
-            </div>
-            <div className="bg-white border border-[#ece3d2] p-4 rounded-2xl">
-              <div className="text-3xl font-black text-[#ff2e63]">₹2,250</div>
-              <div className="text-xs text-[#54595f] mt-1 font-semibold">Mahine ki kamai</div>
-            </div>
-            <div className="bg-white border border-[#ece3d2] p-4 rounded-2xl">
-              <div className="text-3xl font-black text-[#16a34a]">2 Hafte</div>
-              <div className="text-xs text-[#54595f] mt-1 font-semibold">Pura software wasool ✅</div>
-            </div>
+        {/* 100% SECURE PAYMENTS TRUST CARD */}
+        <div className="max-w-2xl mx-auto bg-white border border-[#e2e8f0] rounded-3xl p-6 text-center shadow-sm mt-10">
+          <div className="inline-flex items-center gap-2 text-[#047857] font-bold text-sm">
+            <Lock className="w-4 h-4" />
+            <span>100% Secure Payments via Razorpay &amp; Cashfree</span>
           </div>
+          <p className="text-xs text-[#64748b] mt-1 mb-4">
+            Direct UPI, Google Pay, PhonePe, Paytm, Debit Card &amp; Net Banking support.
+          </p>
+          <div className="flex items-center justify-center gap-4 text-xs font-extrabold text-slate-400">
+            <span className="px-3 py-1 bg-slate-100 rounded-lg text-slate-700">RAZORPAY</span>
+            <span>•</span>
+            <span className="px-3 py-1 bg-slate-100 rounded-lg text-slate-700">CASHFREE</span>
+            <span>•</span>
+            <span className="px-3 py-1 bg-slate-100 rounded-lg text-slate-700">BHIM UPI</span>
+          </div>
+          <p className="text-[11px] text-[#64748b] mt-3 max-w-lg mx-auto">
+            Card aur UPI detail seedha secure banking page par jaati hai. {BRAND.name} kabhi koi credential store nahi karta.
+          </p>
         </div>
       </section>
 
@@ -1101,47 +871,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 12. FAQ ACCORDION */}
-      <section id="faq" className="py-16 px-4">
-        <div className="max-w-3xl mx-auto space-y-4">
-          <div className="text-center space-y-2">
-            <span className="text-[#ff2e63] font-black text-xs uppercase tracking-widest">
-              FAQ
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#111114]">
-              Aksar Pooche Jaane Wale Sawaal
-            </h2>
-          </div>
-
-          <div className="pt-6 space-y-3">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="bg-white border border-[#ece3d2] rounded-2xl overflow-hidden shadow-sm"
-              >
-                <button
-                  onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                  className="w-full p-4 sm:p-5 text-left font-bold text-sm sm:text-base flex items-center justify-between gap-4 text-[#111114]"
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#ff2e63] transition-transform ${
-                      activeFaq === idx ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                {activeFaq === idx && (
-                  <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-[#54595f] leading-relaxed border-t border-slate-50 pt-3">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 13. BOTTOM FINAL CTA */}
+      {/* 8. BOTTOM FINAL CTA */}
       <section className="py-16 px-4 bg-[#fff9ec] border-t border-[#ece3d2] text-center">
         <div className="max-w-2xl mx-auto space-y-4">
           <h2 className="text-2xl sm:text-3xl font-black text-[#111114]">
