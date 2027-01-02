@@ -899,7 +899,7 @@ export default function HomePage() {
       </section>
 
       {/* 14. 3-COLUMN FOOTER */}
-      <footer className="bg-[#17171b] text-slate-400 pt-12 pb-20 px-4 border-t border-slate-800 text-xs">
+      <footer className="bg-[#17171b] text-slate-400 pt-12 pb-28 sm:pb-20 px-4 border-t border-slate-800 text-xs">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-white font-black text-base">
@@ -959,7 +959,7 @@ export default function HomePage() {
         target="_blank"
         rel="noreferrer"
         className={`fixed ${
-          dpdpAgreed ? "bottom-5" : "bottom-16"
+          dpdpAgreed ? "bottom-5" : "bottom-28 sm:bottom-16"
         } right-4 z-40 px-4 py-2.5 rounded-full bg-[#10b981] hover:bg-[#059669] text-white font-black text-xs shadow-xl flex items-center gap-2 transition`}
       >
         <span>💬 Chat on WhatsApp</span>
@@ -967,24 +967,24 @@ export default function HomePage() {
 
       {/* STICKY DPDP ACT 2023 PRIVACY BAR */}
       {!dpdpAgreed && (
-        <div className="fixed bottom-0 inset-x-0 z-40 bg-[#111114]/95 backdrop-blur-md text-white border-t border-white/10 px-4 py-2.5">
+        <div className="fixed bottom-0 inset-x-0 z-40 bg-[#111114]/95 backdrop-blur-md text-white border-t border-white/10 px-3 sm:px-4 py-2.5">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
-            <div className="flex items-center gap-2 text-center sm:text-left">
-              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black uppercase text-[10px] shrink-0">
+            <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2 text-center sm:text-left">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black uppercase text-[10px] tracking-wide shrink-0">
                 DPDP Act 2023 Verified
               </span>
-              <span className="text-slate-300">
+              <span className="text-slate-300 leading-snug">
                 100% Privacy: Customer files auto-delete immediately after printing or 10 min expiry.
               </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <Link href="/privacy" className="text-[#ffd22e] font-bold hover:underline">
+            <div className="flex items-center justify-center sm:justify-end gap-3 w-full sm:w-auto shrink-0">
+              <Link href="/privacy" className="text-[#ffd22e] font-bold hover:underline whitespace-nowrap">
                 Policy →
               </Link>
               <button
                 type="button"
                 onClick={handleDpdpAgree}
-                className="px-3 py-1 rounded-lg bg-[#ff2e63] hover:bg-[#e11d48] text-white font-black"
+                className="px-3.5 py-1.5 sm:py-1 rounded-lg bg-[#ff2e63] hover:bg-[#e11d48] text-white font-black whitespace-nowrap cursor-pointer"
               >
                 I Agree ✓
               </button>

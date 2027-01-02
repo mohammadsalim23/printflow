@@ -158,15 +158,15 @@ function ShopSignupContent() {
   return (
     <div className="min-h-screen bg-[#fffdf8] text-[#111114] flex flex-col justify-between p-4 selection:bg-[#ffd22e]">
       {/* Header */}
-      <header className="max-w-5xl w-full mx-auto py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ff2e63] to-[#ff6b35] flex items-center justify-center text-white shadow-md shadow-[#ff2e63]/30">
+      <header className="max-w-5xl w-full mx-auto py-3 flex items-center justify-between gap-2">
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ff2e63] to-[#ff6b35] flex items-center justify-center text-white shadow-md shadow-[#ff2e63]/30 shrink-0">
             <Printer className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="font-black text-lg tracking-tight text-[#111114]">{BRAND.name}</span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#ff2e63]/10 text-[#ff2e63]">
+              <span className="font-black text-base sm:text-lg tracking-tight text-[#111114] truncate">{BRAND.name}</span>
+              <span className="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#ff2e63]/10 text-[#ff2e63] whitespace-nowrap shrink-0">
                 QR Se Print
               </span>
             </div>
@@ -175,9 +175,10 @@ function ShopSignupContent() {
 
         <Link
           href="/login"
-          className="text-xs font-bold px-4 py-2 rounded-xl bg-white border border-[#111114] text-[#111114] hover:bg-[#111114] hover:text-white transition"
+          className="text-xs font-bold px-3.5 sm:px-4 py-2 rounded-xl bg-white border border-[#111114] text-[#111114] hover:bg-[#111114] hover:text-white transition whitespace-nowrap shrink-0"
         >
-          Already Registered? Login
+          <span className="sm:hidden">Login</span>
+          <span className="hidden sm:inline">Already Registered? Login</span>
         </Link>
       </header>
 

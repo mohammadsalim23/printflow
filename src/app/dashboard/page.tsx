@@ -909,7 +909,7 @@ export default function ShopkeeperDashboard() {
       <aside
         className={`${
           mobileMenuOpen ? "flex" : "hidden"
-        } md:flex w-full md:w-64 bg-[#17171b] text-slate-300 p-4 flex-col justify-between shrink-0 border-r border-[#26262e] print:hidden`}
+        } md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto w-full md:w-64 bg-[#17171b] text-slate-300 p-4 flex-col justify-between shrink-0 border-r border-[#26262e] print:hidden`}
       >
         <div className="space-y-4">
           <div className="hidden md:flex items-center gap-3 pb-4 border-b border-[#26262e]">
